@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atara POS · برنامج كاشير ومخزون لمحل العطارة</title>
+  <meta name="description" content="برنامج واحد لمحل العطارة كله: البيع والمخزون والصلاحية والأرباح. بالعربي وسهل، وبيشتغل من غير إنترنت على ويندوز وماك.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:url" content="https://mohamed-hgag.github.io/atara.html">
+  <meta property="og:title" content="برنامج واحد لمحل العطارة كله">
+  <meta property="og:description" content="البيع والمخزون والصلاحية والأرباح في برنامج واحد. بالعربي وسهل، وبيشتغل من غير إنترنت على ويندوز وماك.">
+  <meta property="og:site_name" content="Atara POS">
+  <meta property="og:image" content="https://mohamed-hgag.github.io/assets/images/share-atara.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="شاشة البيع في Atara POS، وجنبها: برنامج واحد لمحل العطارة كله">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://mohamed-hgag.github.io/atara.html">
+  <link rel="icon" href="./work/atara-demo/logo.png">
+  <link rel="preload" href="./assets/fonts/alexandria-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: Plex; src: url("./assets/fonts/plex-arabic-500.woff2") format("woff2"); font-weight: 400 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+    @font-face { font-family: Plex; src: url("./assets/fonts/plex-arabic-700.woff2") format("woff2"); font-weight: 600 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+    @font-face { font-family: Plex; src: url("./work/atara-demo/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2") format("woff2"); font-weight: 400 500; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: Plex; src: url("./work/atara-demo/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2") format("woff2"); font-weight: 600 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Bricolage Grotesque"; src: url("./assets/fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: Alexandria; src: url("./assets/fonts/alexandria-arabic-800.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+    @font-face { font-family: Alexandria; src: url("./assets/fonts/alexandria-latin-800.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+
+    /* The app's own colours (atara/DESIGN.md) on a lighter page, so its screens stand out without a frame. */
+    :root {
+      --page: #fbfaf7; --bg: #f5f4f0; --surface: #fdfcfa; --quiet: #f2f0ea; --line: #e4e1d8; --ink: #1f2933; --soft: #56616b;
+      --teal: #0f766e; --teal-2: #0b5f59; --teal-soft: #dcebe6; --deep: #123b38; --on-deep: #dbe8e3; --saffron: #ffc02e;
+      --glow: radial-gradient(75% 90% at 8% 0%, #bfe0d6, transparent), radial-gradient(70% 85% at 100% 100%, #f4d9a8, transparent), radial-gradient(60% 70% at 92% 0%, #dcebe6, transparent), #ebefe6;
+      --lift: 0 0.125rem 0.375rem rgb(18 59 56 / 0.06), 0 1.75rem 3.5rem -0.75rem rgb(18 59 56 / 0.22);
+      --ease: cubic-bezier(.2, .8, .2, 1); --gap: clamp(6.5rem, 11.5vw, 10.5rem);
+    }
+    * { margin: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+    body { background: var(--page); color: var(--ink); font: 500 1.0625rem/1.75 Plex, "Segoe UI", Tahoma, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img, svg { display: block; } img { max-width: 100%; height: auto; } ul { padding: 0; list-style: none; }
+    a { color: inherit; } button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+    a, button, summary { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 0.5rem; }
+    .in { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    section { padding-top: var(--gap); }
+    h1, h2 { font-family: Alexandria, Plex, sans-serif; font-weight: 800; text-wrap: balance; }
+    h2 { font-size: clamp(1.75rem, 4.4vw, 3rem); line-height: 1.45; }
+    h3 { font-size: clamp(1.375rem, 2.2vw, 1.625rem); line-height: 1.5; text-wrap: balance; }
+    .head { text-align: center; } .head + * { margin-top: clamp(2rem, 4vw, 3.25rem); }
+    .lead { max-width: 37rem; margin: 0.625rem auto 0; color: var(--soft); font-size: clamp(1.0625rem, 1.7vw, 1.25rem); text-wrap: balance; }
+    .i { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.375rem; padding: 0.5rem 1.625rem; border-radius: 0.875rem; background: var(--teal); color: #fbfaf6; font-weight: 700; text-decoration: none; transition: background 0.25s, box-shadow 0.25s, transform 0.25s var(--ease); }
+    .btn:active { transform: scale(0.97); }
+    .btn.calm { background: #ebe8df; color: var(--ink); }
+    .btn.sun { background: linear-gradient(#ffd257, #ffb614); color: #0c2f2b; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 0.625rem 1.5rem -0.375rem rgb(255 182 20 / 0.55); }
+    .btn.dim { background: rgb(255 255 255 / 0.12); color: #fff; }
+    .btn .i { transition: transform 0.35s var(--ease); }
+    .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+
+    /* A screen of the app: round corners and a shadow, nothing drawn around it. The picture is a hair larger than its box, which hides the app's own outline. */
+    /* The whole app is shown as the window it is, straight on the page. */
+    .window { overflow: hidden; border-radius: clamp(0.75rem, 1.2vw, 1rem); background: #eceae3; box-shadow: 0 0 0 1px rgb(18 59 56 / 0.07), 0 0.5rem 1.25rem -0.25rem rgb(18 59 56 / 0.1), 0 2.5rem 5rem -1rem rgb(18 59 56 / 0.3); }
+    .lights { position: relative; display: flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding-inline: 1rem; background: #eceae3; direction: ltr; }
+    .lights i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+    .lights span { position: absolute; inset-inline: 0; color: var(--soft); font-size: 0.875rem; font-weight: 700; text-align: center; }
+    .shot { overflow: hidden; border-radius: clamp(0.875rem, 1.6vw, 1.25rem); background: var(--surface); box-shadow: var(--lift); }
+    .shot img { width: calc(100% + 6px); max-width: none; margin: -3px; }
+
+    /* Top bar: the name on the left, and WhatsApp on the right, where an Arabic reader starts */
+    .bar { position: sticky; top: 0.75rem; z-index: 20; margin-top: 0.75rem; }
+    .bar .in { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; width: min(100% - 1.5rem, 64rem); padding: 0.5rem 0.5rem 0.5rem 0.75rem; border-radius: 1.375rem; background: rgb(255 255 255 / 0.94); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 0 0 1px rgb(18 59 56 / 0.05), 0 0.75rem 2rem -0.5rem rgb(18 59 56 / 0.2); direction: ltr; }
+    .brand { display: flex; align-items: center; justify-self: start; gap: 0.625rem; min-height: 2.75rem; font-size: 1.1875rem; font-weight: 700; text-decoration: none; white-space: nowrap; direction: ltr; }
+    .brand img { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; transition: transform 0.45s var(--ease); }
+    .menu { position: relative; display: none; direction: rtl; }
+    .menu a { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.875rem; color: var(--soft); font-size: 1rem; text-decoration: none; transition: color 0.25s; } .menu [aria-current] { color: var(--ink); font-weight: 700; }
+    .menu i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 0); border-radius: 0.875rem; background: #eeece5; transform: translateX(var(--x, 0)); opacity: 0; transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.25s; } .menu.lit i { opacity: 1; } .menu.fresh i { transition: opacity 0.25s; }
+    .bar .btn { justify-self: end; min-height: 2.75rem; padding: 0.25rem 1.125rem; font-size: 1rem; white-space: nowrap; direction: rtl; }
+
+    /* Opening */
+    .hero { padding-top: clamp(3rem, 7vw, 6rem); text-align: center; }
+    h1 { font-size: clamp(1.625rem, 8.6vw, 5rem); line-height: 1.4; } h1 span { display: block; }
+    .hero .lead { max-width: 40rem; margin-top: clamp(1rem, 2vw, 1.5rem); font-size: clamp(1.125rem, 1.9vw, 1.375rem); text-wrap: balance; }
+    .runs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; margin-top: 1.5rem; color: var(--soft); font-size: 1rem; }
+    .runs li { display: flex; align-items: center; gap: 0.5rem; } .runs .i { width: 1.1875rem; height: 1.1875rem; color: var(--teal); } .i.logo { fill: currentColor; stroke: none; } .runs .logo { color: var(--ink); }
+
+    /* One sale, key by key: photographs of the app itself, and the keys that lead from one to the next. */
+    .hero .stage { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .film { position: relative; overflow: hidden; aspect-ratio: 1280 / 825; background: var(--bg); direction: ltr; }
+    .reel { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1280 / 825; transform-origin: 0 0; } .ready .reel { width: 1280px; } .moves .reel { transition: transform 0.75s var(--ease); }
+    .reel img { position: absolute; inset: 0; width: 100%; height: 100%; } .reel img[hidden] { display: block; visibility: hidden; }
+    .told { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem 2rem; min-height: 5rem; margin-top: clamp(1.25rem, 2.6vw, 2rem); padding-inline: 3rem; }
+    .told p { font-size: clamp(1.125rem, 2vw, 1.375rem); font-weight: 700; line-height: 1.5; }
+    .keys { display: flex; gap: 0.625rem; }
+    .keys li { display: grid; justify-items: center; gap: 0.375rem; min-width: 4.25rem; color: var(--soft); font-size: 0.9375rem; line-height: 1.4; }
+    kbd { display: grid; place-items: center; min-width: 3rem; height: 3rem; padding-inline: 0.875rem; border-radius: 0.75rem; background: var(--surface); color: var(--ink); box-shadow: 0 0.1875rem 0 #cfd6ca, 0 0.5rem 1rem rgb(18 59 56 / 0.1); font: 700 1.125rem/1 Plex, sans-serif; direction: ltr; transition: transform 0.14s, background 0.2s, color 0.2s, box-shadow 0.14s; }
+    .hit kbd { background: var(--teal); color: #fff; box-shadow: 0 0.0625rem 0 var(--teal-2); transform: translateY(0.125rem); }
+    .stop { position: absolute; inset-inline-end: 0; bottom: 1.125rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--deep); transition: background 0.25s; } .stop .i { fill: currentColor; stroke: none; }
+
+    /* What makes this shop different */
+    .why ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
+    .why li { padding: 0.75rem 1.5rem 0.9375rem; border-radius: 1.5rem 1.5rem 0.375rem 1.5rem; background: var(--quiet); font-size: clamp(1.125rem, 2.4vw, 1.5rem); font-weight: 700; } .why li:nth-child(2) { background: var(--teal); color: #fff; border-radius: 1.5rem 1.5rem 1.5rem 0.375rem; }
+
+    /* A sale in three steps */
+    .steps { display: grid; gap: 1.5rem; }
+    .steps .stage { display: grid; align-items: center; justify-items: center; aspect-ratio: 1 / 0.89; }
+    .steps .shot { grid-area: 1 / 1; width: 100%; opacity: 0; visibility: hidden; transform: translateY(0.75rem) scale(0.985); transition: opacity 0.4s, transform 0.5s var(--ease), visibility 0.4s; } .steps .shot.on { opacity: 1; visibility: visible; transform: none; }
+    .steps ol { display: grid; align-content: center; gap: 0.5rem; padding: 0; list-style: none; }
+    .steps button { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0 1rem; width: 100%; padding: 1.125rem 1.25rem; border-radius: 1.25rem; text-align: start; transition: background 0.3s; }
+    .steps b { font-size: clamp(1.1875rem, 2vw, 1.375rem); line-height: 1.6; } .steps i { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--quiet); font-style: normal; font-weight: 700; transition: background 0.3s, color 0.3s; }
+    .steps span { grid-column: 2; display: grid; grid-template-rows: 0fr; color: var(--soft); text-wrap: pretty; transition: grid-template-rows 0.4s var(--ease); } .steps span > span { display: block; overflow: hidden; }
+    .steps [aria-pressed="true"] { background: var(--quiet); } .steps [aria-pressed="true"] i { background: var(--teal); color: #fff; } .steps [aria-pressed="true"] span { grid-template-rows: 1fr; }
+
+    /* The owner's questions */
+    .tiles { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+    .tile { display: grid; align-content: start; gap: clamp(1.75rem, 3vw, 2.5rem); overflow: hidden; padding: clamp(1.5rem, 3.4vw, 3rem); border-radius: clamp(1.5rem, 3vw, 2.25rem); background: var(--quiet); }
+    .tile p { margin-top: 0.5rem; color: var(--soft); text-wrap: pretty; }
+    .sums { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.625rem, 1.4vw, 1rem); } .sums .shot:last-child { grid-column: 1 / -1; }
+    /* Day on one side, night on the other. The line moves by itself once, to show that it can be moved. */
+    @property --at { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+    .split { position: relative; aspect-ratio: 1920 / 1238; direction: ltr; touch-action: pan-y; }
+    .split img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; } .split .night { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+    .split i { position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: #fff; } .split i .i { position: absolute; top: 50%; left: 50%; width: 2.75rem; height: 2.75rem; padding: 0.6875rem; border-radius: 50%; background: #fff; color: var(--deep); box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.3); translate: -50% -50%; }
+    .split input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none; } .split input::-webkit-slider-thumb { -webkit-appearance: none; width: 4.5rem; height: 100vh; } .split:has(:focus-visible) i { outline: 3px solid var(--saffron); }
+
+    /* The power goes out, and the bill is still there */
+    .power { margin-top: var(--gap); padding-block: clamp(4rem, 8vw, 7rem); background: var(--deep); color: #f4f1e8; text-align: center; }
+    .power .lead { color: #b5cbc5; }
+    .power .shot { position: relative; background: #050908; width: min(100%, 42rem); margin-inline: auto; box-shadow: 0 2rem 4rem -0.75rem rgb(0 0 0 / 0.5); }
+    .off { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.5rem; background: #050908; color: #a3b0ac; font-size: 1.25rem; font-weight: 700; opacity: 0; visibility: hidden; transition: opacity 0.6s, visibility 0.6s; } .off .i { width: 3rem; height: 3rem; }
+    [data-now="2"] .shot img { visibility: hidden; } [data-now="2"] .off { opacity: 1; visibility: visible; transition: none; }
+    .power ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 1rem; width: min(100%, 42rem); margin: 2rem auto 0; padding: 0; list-style: none; }
+    .power li { position: relative; padding-top: 1rem; color: #8fafa8; font-weight: 700; line-height: 1.5; transition: color 0.4s; } .power li small { display: block; font-size: 1rem; font-weight: 500; }
+    .power li::before, .power li::after { content: ""; position: absolute; inset: 0 0 auto; height: 4px; border-radius: 2px; background: #2c5a55; } .power li::after { background: var(--saffron); transform: scaleX(0); transform-origin: right; }
+    /* The three lines fill one after the other, and never run backwards */
+    .power li:nth-child(1)::after, [data-now="3"] li::after { transform: none; } [data-now="3"] li:nth-child(3)::after { transition: transform 0.7s var(--ease); } [data-now="2"] li:nth-child(2)::after { transform: none; animation: fill 2s linear; }
+    .power li:nth-child(1), [data-now="2"] li:nth-child(2), [data-now="3"] li { color: #f4f1e8; }
+    @keyframes fill { from { transform: scaleX(0); } }
+    .power .btn { margin-top: 2.25rem; }
+
+    .roles ul { display: grid; gap: 2.5rem; text-align: center; }
+    .roles .i { width: 3.5rem; height: 3.5rem; margin-inline: auto; padding: 0.9375rem; border-radius: 1rem; background: var(--teal-soft); color: var(--teal); }
+    .roles h3 { margin-top: 1rem; } .roles li p { max-width: 19rem; margin: 0.25rem auto 0; color: var(--soft); text-wrap: balance; }
+
+    /* The app itself */
+    .on-wide, .wide { display: none; }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; width: fit-content; margin: 0 auto 1.75rem; padding: 0.3125rem; border-radius: 1rem; background: var(--quiet); }
+    .tabs button { min-height: 2.75rem; padding: 0.25rem 1.375rem; border-radius: 0.75rem; font-weight: 700; transition: background 0.25s, color 0.25s; }
+    .tabs [aria-pressed="true"] { background: var(--teal); color: #fff; }
+    .wide .window { width: min(96vw, 80rem); margin-inline: calc(50% - min(48vw, 40rem)); }
+    .frame { --fit: 1; height: calc(795px * var(--fit)); overflow: hidden; background: var(--bg); direction: ltr; }
+    .frame iframe { display: block; width: calc(100% / var(--fit)); height: 795px; border: 0; transform: scale(var(--fit)); transform-origin: 0 0; }
+    .hint { margin-top: 1.25rem; color: var(--soft); text-align: center; }
+
+    /* The app on a phone: the same three pages, drawn for a thumb. */
+    .mini { display: grid; grid-template-rows: auto 1fr auto; text-align: start; min-height: 38rem; overflow: hidden; border-radius: 1.5rem; background: var(--bg); box-shadow: 0 1.5rem 3.5rem rgb(18 59 56 / 0.2); }
+    .mini header { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 1.125rem; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 1.125rem; } .mini header small { color: var(--soft); font-size: 0.875rem; font-weight: 500; }
+    .mini main { padding: 1rem; } .mini h4 { margin: 1.125rem 0 0.5rem; color: var(--soft); font-size: 0.9375rem; font-weight: 600; } .mini h4:first-child { margin-top: 0; }
+    .mini nav { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--deep); }
+    .mini nav button { display: grid; justify-items: center; gap: 0.125rem; padding: 0.625rem 0.25rem 0.75rem; color: #9dbbb4; font-size: 0.8125rem; font-weight: 600; } .mini nav [aria-pressed="true"] { background: #20544f; color: #fff; }
+    .g2, .g3 { display: grid; gap: 0.5rem; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); }
+    .key { min-height: 3.375rem; padding: 0.5rem 0.625rem; border: 1px solid var(--line); border-radius: 0.625rem; background: var(--surface); font-weight: 700; line-height: 1.4; text-align: center; transition: transform 0.2s var(--ease), background 0.2s; } .key:active { transform: scale(0.96); }
+    .key small { display: block; color: var(--soft); font-size: 0.8125rem; font-weight: 500; } .key.item { text-align: start; font-size: 0.9375rem; }
+    .key.money { border-color: var(--teal); background: var(--teal-soft); } .key[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: #fff; } .key[aria-pressed="true"] small { color: #d5e8e3; }
+    .total { display: flex; align-items: baseline; justify-content: space-between; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); font-weight: 700; } .total b { color: var(--teal); font-size: 2.25rem; line-height: 1.2; } .total small { font-size: 0.875rem; }
+    .rows { padding: 0; list-style: none; } .rows li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3rem; border-bottom: 1px solid var(--line); font-weight: 600; line-height: 1.4; } .rows li:last-child { border-bottom: 0; } .rows small { display: block; color: var(--soft); font-weight: 500; } .rows button { width: 2.75rem; height: 2.75rem; font-size: 1.375rem; color: var(--soft); }
+    .tag { flex: none; padding: 0.125rem 0.625rem 0.25rem; border-radius: 0.5rem; background: #f8e9cf; color: #8f4a0b; font-size: 0.875rem; } .tag.over { background: #f8e2dc; color: #a82a1c; }
+    .stat { padding: 0.875rem 1rem; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--surface); } .stat b { display: block; font-size: 1.375rem; line-height: 1.4; } .stat span { color: var(--soft); font-size: 0.875rem; } .stat.lead-stat { grid-column: 1 / -1; background: var(--teal); color: #fff; } .lead-stat span { color: #d5e8e3; } .lead-stat b { font-size: 2rem; }
+    .bars { display: flex; align-items: end; gap: 0.3125rem; height: 7.5rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--surface); } .bars i { flex: 1; height: calc(var(--v) * 1%); border-radius: 0.25rem 0.25rem 0 0; background: #7fb3ab; } .bars i:last-child { background: var(--teal); }
+
+    /* Closed pages */
+    .more { margin-top: clamp(3.5rem, 7vw, 5.5rem); text-align: center; } .more > h3 + p { margin-top: 0.25rem; color: var(--soft); } .more > .cta { margin-top: 2.5rem; }
+    .closed { display: grid; gap: 0.625rem; margin-top: 2rem; text-align: start; }
+    .closed a { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; gap: 0 1rem; height: 100%; padding: 1.125rem 1.375rem; border-radius: 1.25rem; background: var(--quiet); text-decoration: none; transition: background 0.25s; }
+    .closed b { font-size: 1.125rem; line-height: 1.6; } .closed p { color: var(--soft); font-size: 1rem; line-height: 1.6; text-wrap: balance; } .closed .i { grid-area: 1 / 2 / 3; width: 2.5rem; height: 2.5rem; padding: 0.625rem; border-radius: 50%; background: var(--surface); color: var(--teal); }
+
+    /* What it needs */
+    .systems, .kit { display: grid; gap: clamp(0.75rem, 1.6vw, 1.25rem); } .systems { grid-template-columns: 1fr 1fr; text-align: center; }
+    .systems li { padding: clamp(2rem, 4.4vw, 3.75rem) 1rem clamp(1.5rem, 3.4vw, 2.75rem); border-radius: clamp(1.5rem, 3vw, 2.25rem); background: var(--glow); } .systems .i { width: clamp(4rem, 9vw, 7rem); height: clamp(4rem, 9vw, 7rem); margin-inline: auto; color: var(--deep); }
+    .systems h3 { margin-top: 1rem; font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.4; } .systems p, .kit p { color: var(--soft); text-wrap: balance; }
+    .kit { margin-top: clamp(0.75rem, 1.6vw, 1.25rem); } .kit li { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-content: start; padding: 1.375rem 1.5rem 1.5rem; border-radius: clamp(1.25rem, 2.4vw, 1.75rem); background: var(--quiet); } .kit .i { grid-row: 1 / 3; width: 1.75rem; height: 1.75rem; margin-top: 0.125rem; color: var(--teal); } .kit h3 { font-size: 1.125rem; line-height: 1.7; } .kit p { font-size: 1rem; line-height: 1.65; }
+
+    /* Why it was built this way */
+    .story .in { max-width: 48rem; text-align: center; }
+    .me { width: clamp(9rem, 16vw, 12rem); margin: 0 auto 1.75rem; overflow: hidden; border-radius: 50%; background: linear-gradient(160deg, #bfe0d6, #f4d9a8); } .me img { width: 122%; max-width: none; margin: -4% -11% -18%; }
+    .said { margin-top: 1rem; color: #46525c; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); line-height: 1.9; text-wrap: pretty; } .said p + p { margin-top: 1rem; } .said strong { color: var(--ink); }
+    .by { margin-top: 1.75rem; color: #46525c; line-height: 1.6; } .by b { display: block; color: var(--ink); font-size: 1.125rem; }
+    .on { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1.5rem; margin-top: 1.5rem; } .btn.plain { background: rgb(255 255 255 / 0.85); color: var(--ink); box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(18 59 56 / 0.25); } .on .i { width: 1.125rem; height: 1.125rem; transition: transform 0.35s var(--ease); }
+    .quiet { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
+
+
+    .asks { display: grid; gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+    .asks article { padding: clamp(1.5rem, 2.6vw, 2.25rem); border-radius: clamp(1.25rem, 2.4vw, 1.75rem); background: var(--quiet); } .asks article > .i { width: 1.875rem; height: 1.875rem; color: var(--teal); }
+    .asks h3 { margin-top: 1rem; font-size: 1.25rem; line-height: 1.55; } .asks p { margin-top: 0.375rem; color: var(--soft); text-wrap: pretty; }
+    .asks .price { display: flex; flex-direction: column; background: var(--teal); color: #fff; } .price h3 { margin: 0; font: 800 clamp(2.5rem, 5vw, 3.75rem)/1.4 Alexandria, Plex, sans-serif; } .price p { color: #dcefe9; font-size: 1.1875rem; } .price ul { display: grid; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.2); font-size: 1.125rem; } .price li { display: flex; align-items: center; gap: 0.75rem; } .price li .i { flex: none; width: 1.375rem; height: 1.375rem; color: #ffd257; } .price .btn { margin-top: 1.75rem; }
+
+    /* What happens after the message */
+    .start ol { display: grid; gap: 2rem; padding: 0; list-style: none; counter-reset: step; text-align: center; }
+    .start li { counter-increment: step; } .start li::before { content: counter(step); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin: 0 auto 1rem; border-radius: 50%; background: var(--teal); color: #fff; font: 700 1.375rem/1 Plex, sans-serif; }
+    .start li p { max-width: 19rem; margin: 0.25rem auto 0; color: var(--soft); text-wrap: balance; }
+
+    .end { overflow: hidden; margin-top: var(--gap); padding-top: clamp(4.5rem, 9vw, 7.5rem); border-radius: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3.5rem) 0 0; background: radial-gradient(60rem 30rem at 50% 0, #1f655c, transparent), var(--deep); color: #f4f1e8; text-align: center; }
+    .end .lead { color: #c3d6d1; } .end :focus-visible { outline-color: var(--saffron); }
+    /* Laid out from the left like the bar: the name first, and WhatsApp at the right end */
+    .foot { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 1.5rem; margin-top: clamp(4.5rem, 9vw, 7rem); padding-top: clamp(2.25rem, 4vw, 3.25rem); border-top: 1px solid rgb(255 255 255 / 0.12); text-align: start; }
+    .foot nav:nth-of-type(2) { grid-row: span 2; } .foot h3 { margin-bottom: 0.25rem; font-size: 1.0625rem; } .foot nav a { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; color: #b5cbc5; text-decoration: none; transition: color 0.25s; }
+    .made { display: grid; justify-items: end; align-content: start; grid-column: 1 / -1; } .made .brand { justify-self: end; } .made p { max-width: 24rem; margin-top: 0.75rem; color: #b5cbc5; text-align: left; text-wrap: pretty; }
+    .mark { margin: clamp(1.5rem, 3vw, 2.5rem) calc(50% - 50vw) -0.3em; color: rgb(255 255 255 / 0.06); font: 700 19vw/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.04em; white-space: nowrap; direction: ltr; user-select: none; }
+
+    /* Things arrive once, quietly. Without JavaScript everything is simply there. */
+    .yet { opacity: 0; transform: translateY(1.5rem); } .come { transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); } li.come:nth-child(2) { transition-delay: 0.14s; } li.come:nth-child(3) { transition-delay: 0.28s; }
+
+    @media (min-width: 40rem) {
+      /* As large as it can be with the keys under it still in view */
+      .hero .window { width: min(100%, max(44rem, (100svh - 11rem) * 1.55)); margin-inline: auto; }
+      .roles ul, .start ol { grid-template-columns: repeat(3, 1fr); gap: 2rem; } .start li { position: relative; } .start li + li::after { content: ""; position: absolute; top: 1.75rem; right: calc(-50% + 0.5rem); width: calc(100% - 3rem); border-top: 2px dashed #c9d6cf; } .closed { grid-template-columns: 1fr 1fr; } .kit, .asks { grid-template-columns: 1fr 1fr; } .asks .price { grid-column: 1 / -1; } .price .btn { align-self: start; }
+    }
+    @media (min-width: 60rem) {
+      .menu { display: flex; } .bar .in { grid-template-columns: 1fr auto 1fr; } .foot { grid-template-columns: 1.8fr 1fr 1fr 1fr; direction: ltr; } .foot nav:nth-of-type(2) { grid-row: auto; } .foot > * { direction: rtl; } .made { grid-column: auto; } .wide, .on-wide { display: block; } .mini, .on-phone { display: none !important; }
+      .steps { grid-template-columns: 1fr 1.25fr; gap: clamp(2.5rem, 5vw, 5rem); }
+      .tiles { grid-template-columns: 1fr 1fr; } .tile.long { grid-column: 1 / -1; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 4rem; } .kit { grid-template-columns: repeat(4, 1fr); } .kit li { display: block; } .kit h3 { margin-top: 0.75rem; } .asks { grid-template-columns: 1.1fr 1fr 1fr; } .asks .price { grid-area: 1 / 1 / 4; } .price .btn { align-self: stretch; margin-top: auto; }
+      .tile h3 { font-size: 1.75rem; } .long h3 { font-size: 2.125rem; } .tile p { font-size: 1.125rem; }
+      .closed { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    }
+    @media (max-width: 23rem) { .bar .btn { padding-inline: 0.875rem; } .bar .btn .i { display: none; } }
+    @media (max-width: 39.99rem) {
+      .hero .btn, .end .btn { width: 100%; } 
+      /* On a phone the film moves closer to whatever is happening. */
+      .film { aspect-ratio: 4 / 5; } .told { flex-direction: column; min-height: 8.75rem; padding-inline: 0; } .stop { bottom: 0; } .lights { height: 2.125rem; padding-inline: 0.75rem; } .lights i { width: 0.625rem; height: 0.625rem; } .power .lights { display: none; }
+      .split { aspect-ratio: 4 / 5; } .split img { width: 252%; max-width: none; height: auto; inset: -9.5% auto auto 0; } .split .night { clip-path: inset(0 calc(100% - var(--at) / 2.52) 0 0); }
+      .power .shot { max-width: 19rem; } .power li { font-size: 1rem; } .power li small { font-size: 0.875rem; }
+      /* Two of the three columns, so the words on the keys stay readable. */
+      .steps .stage { order: -1; aspect-ratio: auto; } .steps .near { height: fit-content; } .steps .near img { width: 151.5%; margin: 0 0 0 -51.5%; }
+      .tile > .shot, .sums { margin-inline: -0.625rem; }
+    }
+    @media (hover: hover) {
+      .btn:hover { background: var(--teal-2); } .btn.calm:hover { background: #e1ddd1; } .btn.sun:hover { background: linear-gradient(#ffdb75, #ffc02e); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 0.875rem 2rem -0.25rem rgb(255 182 20 / 0.7); } .btn:hover { transform: translateY(-2px); } .btn:active { transform: scale(0.97); } .btn:hover .i { transform: rotate(-8deg) scale(1.12); } .btn.plain:hover { background: #fff; } .btn.dim:hover { background: rgb(255 255 255 / 0.2); } .btn.plain:hover .i, .quiet:hover .i { transform: translateX(-0.25rem); } .foot a:hover, .foot .brand:hover { color: #fff; }
+      .steps button:hover { background: var(--quiet); } .menu a:hover { color: var(--ink); } .menu a:active { transform: scale(0.96); } .brand:hover img { transform: rotate(-6deg) scale(1.08); } .closed a:hover { background: var(--teal-soft); } .stop:hover { background: var(--quiet); } .tabs button:not([aria-pressed="true"]):hover { background: #e6e3da; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      h1 span, .hero .lead, .hero .cta, .runs { animation: rise 0.7s var(--ease) backwards; } h1 span + span { animation-delay: 0.08s; } .hero .lead { animation-delay: 0.16s; } .hero .cta { animation-delay: 0.24s; } .runs { animation-delay: 0.32s; }
+      .split.nudge { animation: nudge 1.8s ease-in-out 0.5s; }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
+    @keyframes nudge { 30% { --at: 66%; } 70% { --at: 36%; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.500a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
+    <symbol id="basket" viewBox="0 0 24 24"><path d="M3.500 10h17l-1.700 8.500a2 2 0 0 1-2 1.500H7.200a2 2 0 0 1-2-1.500L3.500 10ZM8 10l3-6M16 10l-3-6"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 3 8 4.300v9.400L12 21l-8-4.300V7.300L12 3ZM4 7.300l8 4.400 8-4.400M12 11.700V21"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="15" rx="2.500"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.500h6L10.500 21 19 10.500h-6L13 3Z"/></symbol>
+    <symbol id="sides" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3v-6ZM11.6 4.3 21 3v8.5h-9.4V4.3ZM3 12.6h7.5v7.1L3 18.6v-6Zm8.6 0H21V21l-9.4-1.3v-7.1Z"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path d="M17.05 12.54c-.03-2.6 2.13-3.86 2.22-3.92-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84s2.01.84 3.39.81c1.4-.02 2.28-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13ZM14.47 4.91c.71-.87 1.2-2.07 1.06-3.27-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.59 3.05-1.46Z"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3.500v10M8 10l4 4 4-4"/><path d="M4 15v3a2.500 2.500 0 0 0 2.500 2.500h11A2.500 2.500 0 0 0 20 18v-3"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8.500 8.500v7M12 8.500v7M15.500 8.500v7"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5.500A1.500 1.500 0 0 1 4 15.500v-5A1.500 1.500 0 0 1 5.500 9h13a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500H17M7 14h10v6H7z"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.750"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.500V20"/></symbol>
+    <symbol id="tag" viewBox="0 0 24 24"><path d="M12.600 3.600A2 2 0 0 0 11.200 3H5a2 2 0 0 0-2 2v6.200a2 2 0 0 0 .600 1.400l7.900 7.900a2.200 2.200 0 0 0 3.100 0l5.900-5.900a2.200 2.200 0 0 0 0-3.100z"/><circle cx="7.900" cy="7.900" r="1.100"/></symbol>
+    <symbol id="offline" viewBox="0 0 24 24"><path d="M4 4l16 16M8.500 15.500a5 5 0 0 1 5.500-1M5.500 12a9.500 9.500 0 0 1 4-2.300M13.500 9.200a9.500 9.500 0 0 1 5 2.800M12 19h.01"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="6.500" y="5" width="4" height="14" rx="1.200"/><rect x="13.500" y="5" width="4" height="14" rx="1.200"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.500v13a1 1 0 0 0 1.500.850l10.500-6.500a1 1 0 0 0 0-1.700L9.500 4.650A1 1 0 0 0 8 5.500Z"/></symbol>
+  </svg>
+
+  <header class="bar"><div class="in">
+    <a class="brand" href="#top"><img src="./work/atara-demo/logo.png" width="40" height="40" alt="">Atara POS</a>
+    <nav class="menu" aria-label="أقسام الصفحة"><i aria-hidden="true"></i><a href="#how">البيع</a><a href="#shop">متابعة المحل</a><a href="#demo">التجربة</a><a href="#needs">الأجهزة</a><a href="#story">القصة</a><a href="#faq">الأسئلة</a></nav>
+    <a class="btn sun" data-chat href="https://wa.me/201064622815"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>نتكلم واتساب</a>
+  </div></header>
+
+  <main id="top">
+    <section class="hero"><div class="in">
+      <h1><span>أخيرًا، برنامج واحد</span><span>لمحل العطارة كله</span></h1>
+      <p class="lead">الكاشير يبيع من الكيبورد من غير ما يلمس الماوس، وإنت تتابع المخزون والصلاحية ومكسبك كل يوم. بالعربي وسهل.</p>
+      <div class="cta"><a class="btn" href="#demo">تجربة البرنامج</a><a class="btn calm" data-chat href="https://wa.me/201064622815"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>نتكلم على واتساب</a></div>
+      <ul class="runs"><li><svg class="i logo" aria-hidden="true"><use href="#windows"/></svg>ويندوز</li><li><svg class="i logo" aria-hidden="true"><use href="#apple"/></svg>ماك</li><li><svg class="i" aria-hidden="true"><use href="#offline"/></svg>من غير إنترنت</li><li><svg class="i" aria-hidden="true"><use href="#tag"/></svg>تشتريه مرة واحدة، من غير اشتراك</li><li><svg class="i" aria-hidden="true"><use href="#cal"/></svg>14 يوم تجربة على جهازك</li></ul>
+      <div class="stage" role="group" aria-label="بيعة كاملة على البرنامج: 3 أصناف، والدفع، والباقي، في 12 ضغطة على الكيبورد">
+        <div class="window"><div class="lights" aria-hidden="true"><i></i><i></i><i></i><span>Atara POS</span></div><div class="film" id="film"><div class="reel"><img src="./assets/images/atara/sale-09.webp" width="1920" height="1238" fetchpriority="high" alt="شاشة البيع في Atara POS: الأصناف بأرقامها، والفاتورة فيها 3 أصناف بإجمالي 170 جنيه"><img hidden width="1920" height="1238" alt=""></div></div>
+        </div>
+        <div class="told" aria-hidden="true"><p id="quote">«هات بعشرين جنيه كزبرة»</p><ul class="keys" id="keys"></ul></div>
+        <button class="stop" type="button" id="stop" aria-label="إيقاف العرض"><svg class="i" aria-hidden="true"><use href="#pause"/></svg></button>
+      </div>
+    </div></section>
+
+    <section class="why"><div class="in">
+      <div class="head"><h2>محل العطارة مش سوبر ماركت</h2>
+      <p class="lead">هناك الزبون بياخد علبة عليها باركود ويمشي. عندك بيطلب بالجنيه وبالوزن، ووراه ناس مستنية. والبرنامج اللي مش فاهم ده بيعطّلك بدل ما يساعدك.</p></div>
+      <ul data-come><li>«هات بعشرين جنيه كمون»</li><li>«تُمن فلفل أسود»</li><li>«ونص كيلو رز»</li></ul>
+    </div></section>
+
+    <section id="how"><div class="in">
+      <div class="head"><h2>البيعة كلها في 3 خطوات</h2><p class="lead">كل خطوة ليها زرار على الكيبورد، ومكتوب قدام الكاشير على الشاشة.</p></div>
+      <div class="steps">
+        <ol id="steps">
+          <li><button type="button" aria-pressed="true"><i>1</i><b>رقم الصنف</b><span><span>كل صنف له رقم. يكتب 5 يطلع الفلفل الأسود. والأكثر مبيعًا قدامه على طول، فمش محتاج يدوّر في قايمة طويلة.</span></span></button></li>
+          <li><button type="button" aria-pressed="false"><i>2</i><b>بكام، أو كام جرام</b><span><span>تحت كل مبلغ وزنه. 20 جنيه كزبرة يعني 143 جرام، من غير آلة حاسبة ومن غير حساب في الدماغ.</span></span></button></li>
+          <li><button type="button" aria-pressed="false"><i>3</i><b>الدفع والباقي</b><span><span>الزبون دفع 200 والحساب 170، يبقى الباقي 30. والبرنامج بيقوله كمان يرجّعهم ورقة بعشرين وورقة بعشرة.</span></span></button></li>
+        </ol>
+        <div class="stage" data-come>
+          <div class="shot near on"><img src="./assets/images/atara/items.webp" width="1200" height="1065" loading="lazy" alt="الأكثر مبيعًا: كل صنف قدامه رقم كبير وسعر الكيلو"></div>
+          <div class="shot near"><img src="./assets/images/atara/pad.webp" width="1200" height="942" loading="lazy" alt="كزبرة ناشفة مطحونة: أزرار 5 و10 و20 جنيه وتحت كل مبلغ وزنه، وتحتهم أزرار الوزن وسعرها"></div>
+          <div class="shot"><img src="./assets/images/atara/change.webp" width="1100" height="818" loading="lazy" alt="تم البيع: الباقي للعميل 30 جنيه، وممكن يرجع ورقة 20 وورقة 10"></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="shop"><div class="in">
+      <div class="head"><h2>والمحل كله قدام عينك</h2><p class="lead">الأسئلة اللي بتلف في دماغك كل يوم، إجابتها في البرنامج.</p></div>
+      <div class="tiles">
+        <article class="tile long" data-come>
+          <div><h3>كسبت كام النهارده؟</h3><p>المبيعات حاجة والمكسب حاجة. هنا بتشوف الاتنين: بعت بكام، وصافي ربحك بعد تكلفة البضاعة والمصروفات.</p></div>
+          <div class="sums"><div class="shot"><img src="./assets/images/atara/sales.webp" width="800" height="640" loading="lazy" alt="مبيعات النهارده، ومقارنتها بنفس الوقت امبارح"></div><div class="shot"><img src="./assets/images/atara/profit.webp" width="800" height="640" loading="lazy" alt="صافي الربح بعد التكلفة والمصروفات"></div><div class="shot"><img src="./assets/images/atara/chart.webp" width="1600" height="1269" loading="lazy" alt="رسم المبيعات في آخر 14 يوم"></div></div>
+        </article>
+        <article class="tile" data-come><div><h3>إيه اللي قرّب يخلص؟</h3><p>لكل صنف حد أدنى، وأول ما يقرّب منه يظهرلك قبل ما يخلص.</p></div><div class="shot"><img src="./assets/images/atara/low.webp" width="950" height="736" loading="lazy" alt="قايمة قرّب يخلص: الصنف، والحد الأدنى، والباقي منه"></div></article>
+        <article class="tile" data-come><div><h3>إيه اللي صلاحيته قربت؟</h3><p>البضاعة بتترتب بتاريخ انتهائها، فتلحق تبيعها قبل ما تبقى خسارة عليك.</p></div><div class="shot"><img src="./assets/images/atara/expiry.webp" width="914" height="728" loading="lazy" alt="متابعة الصلاحية: كل صنف وتاريخ انتهائه وفاضل عليه كام يوم"></div></article>
+        <article class="tile long" data-come>
+          <div><h3>وضع ليلي يريّح عين الكاشير</h3><p>الشاشة قدامه طول اليوم. بضغطة واحدة ألوانها تغمق وتهدى، وكل حاجة تفضل في مكانها زي ما هو متعود.</p></div>
+          <div class="shot split" id="split" style="--at:50%"><img src="./assets/images/atara/sale-09.webp" width="1920" height="1238" loading="lazy" alt="شاشة البيع في الوضع العادي"><img class="night" src="./assets/images/atara/night.webp" width="1920" height="1238" loading="lazy" alt="نفس الشاشة في الوضع الليلي"><i aria-hidden="true"><svg class="i"><use href="#sides"/></svg></i><input type="range" min="0" max="100" value="50" aria-label="المقارنة بين الوضع العادي والوضع الليلي"></div>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="power" id="power" data-now="3"><div class="in">
+      <div class="head"><h2>النور قطع؟ الفاتورة مكانها</h2>
+      <p class="lead">كل صنف بيتحفظ في لحظته، من غير زرار حفظ. فلو الجهاز فصل في نص البيعة، ولا فاتورة بتروح ولا الزبون يعيد طلبه من الأول.</p></div>
+      <div class="shot window"><div class="lights" aria-hidden="true"><i></i><i></i><i></i><span>Atara POS</span></div><picture><source media="(max-width: 39.99rem)" srcset="./assets/images/atara/bill.webp" width="880" height="1410"><img src="./assets/images/atara/sale-09.webp" width="1920" height="1238" loading="lazy" alt="فاتورة مفتوحة فيها 3 أصناف بإجمالي 170 جنيه"></picture><div class="off" aria-hidden="true"><svg class="i"><use href="#bolt"/></svg>النور قطع</div></div>
+      <ol><li>البيعة شغالة<small>3 أصناف اتحفظوا</small></li><li>النور قطع<small>الجهاز فصل فجأة</small></li><li>الجهاز رجع<small>الفاتورة زي ما هي</small></li></ol>
+      <button class="btn dim" type="button" id="cut"><svg class="i" aria-hidden="true"><use href="#bolt"/></svg>تجربة قطع النور</button>
+    </div></section>
+
+    <section class="roles"><div class="in">
+      <div class="head"><h2>كل واحد يشوف اللي يخصه</h2><p class="lead">لكل واحد في المحل حسابه، والمدير هو اللي بيحدد مين يشوف إيه.</p></div>
+      <ul>
+        <li data-come><svg class="i" aria-hidden="true"><use href="#chart"/></svg><h3>صاحب المحل</h3><p>المبيعات والأرباح والمصروفات، ومين باع إيه وإمتى.</p></li>
+        <li data-come><svg class="i" aria-hidden="true"><use href="#basket"/></svg><h3>الكاشير</h3><p>شاشة البيع، من غير ما يشوف التكلفة ولا الأرباح.</p></li>
+        <li data-come><svg class="i" aria-hidden="true"><use href="#box"/></svg><h3>أمين المخزن</h3><p>الأصناف والكميات والصلاحية وفواتير الموردين.</p></li>
+      </ul>
+    </div></section>
+
+    <section id="demo"><div class="in">
+      <div class="head"><h2>البرنامج قدامك، تقدر تجرّبه</h2>
+      <p class="lead on-wide">ده البرنامج نفسه على محل خيالي. فيه 3 صفحات مفتوحة، واللي تعمله هنا للتجربة بس.</p>
+      <p class="lead on-phone">دي نسخة خفيفة على قد الموبايل، بنفس حسابات البرنامج. والبرنامج نفسه تقدر تجربه لو فتحت الصفحة من كمبيوتر.</p></div>
+      <div>
+        <div class="wide">
+          <div class="tabs" role="group" aria-label="الصفحات المفتوحة"><button type="button" data-open="pos">نقطة البيع</button><button type="button" data-open="dashboard" aria-pressed="true">لوحة التحكم</button><button type="button" data-open="expiry">متابعة الصلاحية</button></div>
+          <div class="window"><div class="lights" aria-hidden="true"><i></i><i></i><i></i><span>Atara POS</span></div><div class="frame" id="frame"></div></div>
+          <p class="hint" id="hint" aria-live="polite"></p>
+        </div>
+        <div class="mini" id="mini"></div>
+      </div>
+      <div class="more" id="more">
+        <h3>و9 صفحات كمان في النسخة الكاملة</h3>
+        <p>مقفولة هنا، وتقدر تشوف أي صفحة فيهم معايا على واتساب.</p>
+        <ul class="closed" id="closed"></ul>
+        <p class="cta"><a class="btn sun" data-chat href="https://wa.me/201064622815"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>عايز أشوف النسخة الكاملة</a></p>
+      </div>
+    </div></section>
+
+    <section class="needs" id="needs"><div class="in">
+      <div class="head"><h2>على ويندوز أو ماك</h2><p class="lead">محتاج كمبيوتر أو لابتوب واحد بس. البرنامج معمول لشاشة الكاشير، مش للموبايل.</p></div>
+      <div>
+        <ul class="systems" data-come><li><svg class="i logo" aria-hidden="true"><use href="#windows"/></svg><h3>ويندوز</h3><p>ويندوز 10 أو 11</p></li><li><svg class="i logo" aria-hidden="true"><use href="#apple"/></svg><h3>ماك</h3><p>معالج M1 أو أحدث</p></li></ul>
+        <ul class="kit" data-come>
+          <li><svg class="i" aria-hidden="true"><use href="#offline"/></svg><h3>من غير إنترنت</h3><p>بيانات المحل على جهازك، ومبتطلعش بره.</p></li>
+          <li><svg class="i" aria-hidden="true"><use href="#save"/></svg><h3>نسخة احتياطية كل يوم</h3><p>لوحدها. وتقدر تاخد نسخة على فلاشة.</p></li>
+          <li><svg class="i" aria-hidden="true"><use href="#scan"/></svg><h3>قارئ باركود</h3><p>اختياري، للحاجات المغلفة زي الزيت والسمنة.</p></li>
+          <li><svg class="i" aria-hidden="true"><use href="#print"/></svg><h3>طابعة إيصالات</h3><p>اختيارية، والبيع بيكمل عادي من غيرها.</p></li>
+        </ul>
+      </div>
+    </div></section>
+
+    <section class="story" id="story"><div class="in"><div class="me"><img src="./assets/images/mohamed.webp" width="1000" height="1000" loading="lazy" alt="Mohamed Hgag"></div>
+      <h2>الكاشير ميلمسش الماوس أبدًا</h2>
+      <div class="said">
+        <p>ده كان الهدف اللي قدامي وأنا ببني البرنامج. لأن اللي واقف على الكاشير قدامه زحمة طول اليوم، وكل حركة زيادة منه بيدفع تمنها زبون مستني.</p>
+        <p>من هنا كل قرار بقى سهل: أي حاجة بتأخر البيعة تتشال، وأي حاجة بتسرّعها تيجي قدام. <strong>مكنتش عايزه معقد، كنت عايزه عملي وسهل وبسيط.</strong></p>
+      </div>
+      <p class="by"><b>Mohamed Hgag</b>Product Builder في Hgag Studio</p>
+      <p class="on"><a class="btn plain" href="./work/atara-pos.html" target="_blank" rel="noopener">إزاي اتبنى Atara POS<svg class="i" aria-hidden="true"><use href="#go"/></svg></a><a class="quiet" href="./index.html#work" target="_blank" rel="noopener">وباقي مشاريعي من هنا<svg class="i" aria-hidden="true"><use href="#go"/></svg></a></p>
+    </div></section>
+
+    <section class="faq" id="faq"><div class="in">
+      <div class="head"><h2>أسئلة أصحاب المحلات</h2></div>
+      <div class="asks" data-come>
+        <article class="price"><h3>بكام؟</h3><p>بتدفع تمن البرنامج مرة واحدة ويبقى معاك على طول، من غير اشتراك شهري ولا سنوي. تقدر تحكيلي عن محلك على واتساب، وأقولك السعر براحتنا.</p><ul><li><svg class="i" aria-hidden="true"><use href="#ok"/></svg>14 يوم تجربة على جهازك</li><li><svg class="i" aria-hidden="true"><use href="#ok"/></svg>التركيب على جهازك</li><li><svg class="i" aria-hidden="true"><use href="#ok"/></svg>أول سنة دعم وتحديثات مجانًا</li><li><svg class="i" aria-hidden="true"><use href="#ok"/></svg>كل الصفحات الـ12 مفتوحة</li></ul><a class="btn sun" data-ask="السلام عليكم محمد، شفت صفحة Atara POS وعايز أعرف السعر لمحلي." href="https://wa.me/201064622815"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>أعرف السعر لمحلي</a></article>
+        <article><svg class="i" aria-hidden="true"><use href="#chat"/></svg><h3>لو احتجتك بعد ما أشتغل، هلاقيك؟</h3><p>أيوه، على واتساب. وأول سنة الدعم والتحديثات مجانًا.</p></article>
+        <article><svg class="i" aria-hidden="true"><use href="#screen"/></svg><h3>الكاشير هيتعلمه بسرعة؟</h3><p>بيكتب رقم الصنف والمبلغ، والبرنامج يحسب الباقي. وكل زرار مكتوب قدامه على الشاشة.</p></article>
+        <article><svg class="i" aria-hidden="true"><use href="#scan"/></svg><h3>هيشتغل مع قارئ الباركود والطابعة اللي عندي؟</h3><p>البرنامج بيقرا الباركود وبيطبع الإيصال. ولأن الأجهزة أنواع، بنجرب أجهزتك سوا الأول.</p></article>
+        <article><svg class="i" aria-hidden="true"><use href="#save"/></svg><h3>ولو الجهاز نفسه عطل؟</h3><p>فيه نسخة احتياطية كل يوم. واللي محفوظ على الفلاشة بيرجع كله على جهاز تاني.</p></article>
+        <article><svg class="i" aria-hidden="true"><use href="#eye"/></svg><h3>الكاشير هيشوف أرباح المحل؟</h3><p>لأ، إلا لو إنت سمحتله. لكل واحد حساب بصلاحياته، والمدير بيغيرها في أي وقت.</p></article>
+        <article><svg class="i" aria-hidden="true"><use href="#box"/></svg><h3>لو رقم في المخزون مش مظبوط؟</h3><p>كل حركة على المخزون متسجلة ومبتتمسحش، فتقدر تعرف حصل إيه وإمتى.</p></article>
+      </div>
+    </div></section>
+
+    <section class="start"><div class="in">
+      <div class="head"><h2>إيه اللي هيحصل بعد الرسالة؟</h2><p class="lead">3 خطوات بسيطة، وكل حاجة على راحتك.</p></div>
+      <ol>
+        <li data-come><h3>تحكيلي عن محلك</h3><p>على واتساب: بتبيع إيه، وعندك أجهزة إيه.</p></li>
+        <li data-come><h3>تشوف البرنامج كامل</h3><p>كل الصفحات على شغل محلك، وتعرف السعر.</p></li>
+        <li data-come><h3>تجرّبه 14 يوم في محلك</h3><p>بنركّبه ونجرّب أجهزتك سوا، وتقرر بعد ما تشوفه في شغلك.</p></li>
+      </ol>
+    </div></section>
+  </main>
+
+  <footer class="end"><div class="in">
+    <h2>محلك يستاهل برنامج فاهمه</h2>
+    <p class="lead">تقدر تشوفه كامل على شغل محلك قبل ما تقرر أي حاجة. رسالة واحدة على واتساب، والباقي عليّا.</p>
+    <div class="cta"><a class="btn sun" data-chat href="https://wa.me/201064622815"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>عايز أشوف العرض الكامل</a></div>
+    <div class="foot">
+      <div class="made"><a class="brand" href="#top"><img src="./work/atara-demo/logo.png" width="40" height="40" alt="">Atara POS</a><p>من تصميم وبناء Hgag Studio. ولو عندك فكرة محتاجة تبقى برنامج أو موقع، ده شغلي.</p></div>
+      <nav aria-label="البرنامج"><h3>البرنامج</h3><a href="#how">البيع</a><a href="#shop">متابعة المحل</a><a href="#demo">التجربة</a></nav>
+      <nav aria-label="Hgag Studio"><h3>Hgag Studio</h3><a href="./index.html#work" target="_blank" rel="noopener">المشاريع</a><a href="./about.html" target="_blank" rel="noopener">مين محمد؟</a><a href="https://www.linkedin.com/company/hgagstudio" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/hgagstudio" target="_blank" rel="noopener">Facebook</a></nav>
+      <nav aria-label="التواصل"><h3>التواصل</h3><a data-chat href="https://wa.me/201064622815">واتساب</a><a href="mailto:mh.busineess@gmail.com">الإيميل</a></nav>
+    </div>
+    <p class="mark" aria-hidden="true">Hgag Studio</p>
+  </div></footer>
+
+  <script>
+    const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)]
+    const chat = (text) => `https://wa.me/201064622815?text=${encodeURIComponent(text)}`
+    const icon = (id) => `<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    for (const a of $$('[data-chat]')) { a.href = chat('السلام عليكم محمد، شفت صفحة Atara POS وعايز أشوف العرض الكامل.'); a.target = '_blank'; a.rel = 'noopener' }
+    document.addEventListener('touchstart', () => {}, { passive: true }) // Safari shows the pressed state only then
+
+    // Money is in piasters and weight in grams, with the same rounding as the app.
+    const gramsFor = (price, amount) => Math.round((amount * 1000) / price)
+    const totalFor = (price, grams) => Math.round((grams * price) / 1000)
+    const pounds = (p) => (p / 100).toLocaleString('en', { maximumFractionDigits: 2 })
+    const weight = (g) => (g >= 1000 ? `${g / 1000} كيلو` : `${g} جرام`)
+
+    // One sale, key by key. Each key leads to the next photograph of the app; on a phone the film also moves closer.
+    {
+      const scenes = [
+        ['«هات بعشرين جنيه كزبرة»', [['3', 'كزبرة', 1], ['Enter', 'تمام', 2], ['9', '20 جنيه', 3]]],
+        ['«وبعشرة فلفل أسود»', [['5', 'فلفل', 4], ['Enter', 'تمام', 5], ['8', '10 جنيه', 6]]],
+        ['«ونص كيلو كمون»', [['1', 'كمون', 7], ['Enter', 'تمام', 8], ['5', 'نص كيلو', 9]]],
+        ['«اتفضل 200 جنيه»', [['Enter', 'الدفع', 10], ['F3', '200 جنيه', 11], ['Enter', 'تم البيع', 12]]]
+      ]
+      const film = $('#film'), reel = $('.reel'), stop = $('#stop'), quote = $('#quote'), keys = $('#keys'), narrow = matchMedia('(max-width: 39.99rem)')
+      const file = (n) => `./assets/images/atara/sale-${String(n).padStart(2, '0')}.webp`
+      let [front, back] = $$('img', reel), at = 9, run = 0, visible = false, paused = calm, loaded = false
+      // What a phone looks at: left, top and width inside the app's 1280 × 825 screen.
+      const view = (n) => (!narrow.matches ? [0, 0, 1280] : n >= 10 ? [310, 0, 660] : [3, 6, 9].includes(n) ? [-3, 72, 485] : [718, 90, 560])
+      const aim = (n = at) => { const [x, y, w] = view(n), s = film.clientWidth / w; reel.style.transform = `scale(${s}) translate(${-x}px, ${-y}px)` }
+      const show = async (n) => {
+        back.src = file(n); await back.decode().catch(() => {})
+        back.hidden = false; front.hidden = true; [front, back] = [back, front]; front.alt = back.alt || front.alt; back.alt = ''; at = n; aim()
+      }
+      const wait = (ms) => new Promise((done) => setTimeout(done, ms))
+      const write = ([text, list], hit = 0) => { quote.textContent = text; keys.innerHTML = list.map(([key, name], k) => `<li${k < hit ? ' class="hit"' : ''}><kbd>${key}</kbd>${name}</li>`).join('') }
+      const play = async () => {
+        const mine = ++run, on = () => mine === run
+        if (!loaded) { await Promise.all(Array.from({ length: 13 }, (_, n) => { const i = new Image(); i.src = file(n); return i.decode().catch(() => {}) })); loaded = true }
+        while (on()) {
+          await show(0)
+          for (const scene of scenes) {
+            if (!on()) return
+            write(scene); if (scene !== scenes[3]) aim(0) // back to the items before the next key
+            await wait(1300)
+            for (const [k, [, , n]] of scene[1].entries()) {
+              if (!on()) return
+              keys.children[k].className = 'hit'; await show(n); await wait(k === 2 ? 1500 : 1000)
+            }
+          }
+          if (!on()) return
+          quote.textContent = 'البيعة خلصت في 12 ضغطة، والباقي 30 جنيه'; keys.innerHTML = ''; await wait(3600)
+        }
+      }
+      const update = () => { if (visible && !paused) play(); else run++ }
+      const label = () => { stop.setAttribute('aria-label', paused ? 'تشغيل العرض' : 'إيقاف العرض'); $('use', stop).setAttribute('href', paused ? '#play' : '#pause') }
+      stop.addEventListener('click', () => { paused = !paused; label(); update() })
+      write(scenes[2], 3); label(); film.classList.add('ready'); aim()
+      new ResizeObserver(() => aim()).observe(film); requestAnimationFrame(() => film.classList.add('moves'))
+      const watch = () => new IntersectionObserver(([entry]) => { if (visible !== entry.isIntersecting) { visible = entry.isIntersecting; update() } }, { threshold: 0.25 }).observe(film)
+      document.readyState === 'complete' ? watch() : addEventListener('load', watch)
+    }
+
+    // The three steps, and the screen of each
+    {
+      const steps = $$('#steps button'), shots = $$('.steps .shot')
+      steps.forEach((step, k) => step.addEventListener('click', () => { steps.forEach((s) => s.setAttribute('aria-pressed', s === step)); shots.forEach((s, n) => s.classList.toggle('on', n === k)) }))
+    }
+
+    // Day and night: the handle follows the finger or the arrow keys
+    {
+      const split = $('#split'), stop = () => split.classList.remove('nudge')
+      $('input', split).addEventListener('input', ({ target }) => { stop(); split.style.setProperty('--at', `${target.value}%`) })
+      split.addEventListener('pointerdown', stop); split.addEventListener('animationend', stop)
+      new IntersectionObserver(([entry], seen) => { if (entry.isIntersecting) { seen.disconnect(); split.classList.add('nudge') } }, { threshold: 0.7 }).observe(split)
+    }
+
+    // The power cut plays once when it comes into view, and at once on every press
+    {
+      const power = $('#power'); let timer
+      const cut = () => { if (power.dataset.now === '2') return; clearTimeout(timer); power.dataset.now = 2; timer = setTimeout(() => { power.dataset.now = 3 }, 2000) }
+      $('#cut').addEventListener('click', cut)
+      if (!calm) { power.dataset.now = 1; new IntersectionObserver(([entry], seen) => { if (entry.isIntersecting) { seen.disconnect(); timer = setTimeout(cut, 1200) } }, { threshold: 0.7 }).observe($('.shot', power)) }
+    }
+
+    // The bar marks the part being read; parts without a name of their own belong to the one before
+    {
+      const menu = $('.menu'), links = $$('a', menu); let now, over
+      const mark = () => {
+        const at = over ?? now, fresh = !menu.classList.contains('lit')
+        for (const a of links) a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')
+        if (at) {
+          menu.classList.toggle('fresh', fresh) // it appears in place, and glides only from one name to another
+          menu.style.setProperty('--x', `${at.offsetLeft}px`); menu.style.setProperty('--w', `${at.offsetWidth}px`)
+          if (fresh) menu.offsetWidth
+        }
+        menu.classList.toggle('lit', !!at)
+      }
+      for (const a of links) a.addEventListener('pointerenter', ({ pointerType }) => { if (pointerType === 'mouse') { over = a; mark() } })
+      menu.addEventListener('pointerleave', () => { over = undefined; mark() })
+      let last; const owner = new Map($$('main > section').map((part) => [part, last = links.find((a) => a.hash === `#${part.id}`) ?? last]))
+      const seen = new IntersectionObserver((list) => { for (const { isIntersecting, target } of list) if (isIntersecting) { now = owner.get(target); mark() } }, { rootMargin: '-40% 0px -59% 0px' })
+      owner.set($('.end')) // nothing is marked at the opening or in the footer
+      for (const part of owner.keys()) seen.observe(part)
+      new ResizeObserver(mark).observe(menu)
+    }
+    for (const a of $$('[data-ask]')) { a.href = chat(a.dataset.ask); a.target = '_blank'; a.rel = 'noopener' }
+
+    // Closed pages
+    $('#closed').innerHTML = [
+      ['الأصناف والمخزون', 'كل صنف بسعره ورصيده، وكل حركة دخلت أو خرجت'], ['المشتريات', 'فواتير الموردين، واللي ليهم عندك'], ['الفواتير والمرتجعات', 'كل فاتورة اتباعت، والمرتجع متسجل لوحده'],
+      ['المصروفات', 'الإيجار والكهربا والمرتبات، وبتتخصم من الربح'], ['التقارير', 'الربح الحقيقي لأي فترة تختارها'], ['المستخدمين والصلاحيات', 'حساب لكل واحد، وبيشوف اللي يخصه بس'],
+      ['سجل النشاط', 'مين عمل إيه وإمتى'], ['النسخ الاحتياطي', 'نسخة كل يوم، وترجع لأي نسخة وقت ما تحتاج'], ['الإعدادات', 'بيانات المحل وشكل الإيصال والطابعة']
+    ].map(([name, about]) => `<li><a target="_blank" rel="noopener" href="${chat(`السلام عليكم محمد، جربت Atara POS وعايز أشوف صفحة «${name}».`)}"><b>${name}</b><p>${about}</p>${icon('lock')}</a></li>`).join('')
+
+    // Computers: three of the app's own pages, built into work/atara-demo
+    {
+      const hints = { pos: 'الصنف باختياره أو برقمه، وبعده الأخضر للبيع بالمبلغ والأبيض للبيع بالوزن، و Enter للدفع.', dashboard: 'مبيعات النهارده قدام نفس الوقت امبارح، والأكثر مبيعًا، واللي قرّب يخلص.', expiry: 'اللي انتهى، واللي قرّب ينتهي، وفيه فلوس قد إيه.' }
+      const frame = $('#frame'), tabs = $$('[data-open]')
+      let app, ready = false, want // a page asked for before the app has loaded
+      const open = (page) => { app.contentWindow.postMessage({ open: page }, '*'); if (page === 'pos') app.contentWindow.focus() }
+      const show = (page) => { $('#hint').textContent = hints[page] ?? 'الصفحة دي في النسخة الكاملة، ونقدر نشوفها سوا على واتساب.'; for (const t of tabs) t.setAttribute('aria-pressed', t.dataset.open === page) }
+      const start = () => {
+        if (app) return
+        app = document.createElement('iframe'); app.title = 'برنامج Atara POS على بيانات تجريبية'; app.src = './work/atara-demo/index.html?theme=light'; frame.append(app)
+      }
+      new ResizeObserver(() => frame.style.setProperty('--fit', Math.min(1, frame.clientWidth / (frame.clientWidth < 1000 ? 1200 : 1360)) || 1)).observe(frame) // drawn at the size of a real screen, then scaled to fit
+      new IntersectionObserver(([entry], seen) => { if (entry.isIntersecting) { seen.disconnect(); start() } }, { rootMargin: '600px' }).observe(frame)
+      for (const t of tabs) t.addEventListener('click', () => { if (ready) return open(t.dataset.open); want = t.dataset.open; show(want); start() })
+      addEventListener('message', ({ source, data }) => { if (!app || source !== app.contentWindow || !data?.page) return; ready = true; if (want && want !== data.page) open(want); else show(data.page); want = null })
+      show('dashboard')
+    }
+
+    // Phones: the same three pages, light enough for a thumb
+    {
+      const root = $('#mini')
+      const products = [['كمون حصى', 28000], ['فلفل أسود مطحون', 52000], ['كزبرة مطحونة', 14000], ['شطة ناعمة', 19000]], notes = [20000, 10000, 5000, 2000, 1000, 500]
+      let page = 'pos', at = 1, bill = [], paid = 0
+      const pages = {
+        pos: ['نقطة البيع', 'basket', 'البيع', () => {
+          const [, price] = products[at], total = bill.reduce((sum, line) => sum + line[2], 0), near = [...new Set(notes.map((n) => Math.ceil(total / n) * n))].sort((a, b) => a - b).slice(0, 3)
+          return `<h4>1. الصنف</h4><div class="g2">${products.map(([name, p], k) => `<button type="button" class="key item" data-at="${k}" aria-pressed="${k === at}">${name}<small>${pounds(p)} ج.م للكيلو</small></button>`).join('')}</div>
+            <h4>2. بالمبلغ أو بالوزن</h4><div class="g3">${[500, 1000, 2000].map((m) => `<button type="button" class="key money" data-line="${gramsFor(price, m)},${m}">${m / 100} ج.م<small>${weight(gramsFor(price, m))}</small></button>`).join('')}
+            ${[[250, 'ربع كيلو'], [500, 'نص كيلو'], [1000, 'كيلو']].map(([g, name]) => `<button type="button" class="key" data-line="${g},${totalFor(price, g)}">${name}<small>${pounds(totalFor(price, g))} ج.م</small></button>`).join('')}</div>
+            ${bill.length ? `<ul class="rows" style="margin-top:.75rem">${bill.map(([name, g, sum], k) => `<li><span>${name}<small>${weight(g)}</small></span><span>${pounds(sum)}<button type="button" data-drop="${k}" aria-label="حذف ${name}">×</button></span></li>`).join('')}</ul>` : ''}
+            <p class="total"><span>الإجمالي</span><span><b>${pounds(total)}</b> <small>ج.م</small></span></p>
+            ${total ? `<h4>3. الزبون دفع</h4><div class="g3">${near.map((n) => `<button type="button" class="key" data-paid="${n}" aria-pressed="${n === paid}">${pounds(n)}<small>${n === total ? 'مفيش باقي' : `الباقي ${pounds(n - total)}`}</small></button>`).join('')}</div>` : ''}`
+        }],
+        dashboard: ['لوحة التحكم', 'chart', 'المكسب', () => `<div class="g2"><p class="stat lead-stat"><span>مبيعات النهارده</span><b>7,506.10 ج.م</b></p><p class="stat"><span>صافي الربح</span><b>1,623.25</b></p><p class="stat"><span>عدد الفواتير</span><b>50</b></p></div>
+          <h4>المبيعات في آخر 14 يوم</h4><div class="bars" aria-hidden="true">${[48, 57, 70, 73, 49, 58, 64, 100, 82, 55, 77, 68, 62, 50].map((v) => `<i style="--v:${v}"></i>`).join('')}</div>
+          <h4>قرّب يخلص</h4><ul class="rows"><li>سكر 1 كيلو<span class="tag over">خلص</span></li><li>نعناع ناشف<span class="tag">باقي 159 جرام</span></li><li>شطة ناعمة<span class="tag">باقي 1.74 كيلو</span></li></ul>`],
+        expiry: ['متابعة الصلاحية', 'cal', 'الصلاحية', () => `<ul class="rows">${[['ملبن 500 جرام', '12 قطعة', 'منتهي'], ['حبة البركة', '2.481 كيلو', 'منتهي'], ['مشمشية', '3.247 كيلو', 'فاضل 3 أيام'], ['سحلب', '2.685 كيلو', 'فاضل 6 أيام'], ['لبن بودرة', '11.434 كيلو', 'فاضل 9 أيام'], ['بهارات كبسة', '2.946 كيلو', 'فاضل 12 يوم'], ['كاجو', '5.018 كيلو', 'فاضل 24 يوم']].map(([name, much, left]) => `<li><span>${name}<small>${much}</small></span><span class="tag${left === 'منتهي' ? ' over' : ''}">${left}</span></li>`).join('')}</ul>`]
+      }
+      const draw = () => {
+        root.innerHTML = `<header>${pages[page][0]}<small>نسخة خفيفة للموبايل</small></header><main>${pages[page][3]()}</main>
+          <nav aria-label="صفحات التجربة">${Object.entries(pages).map(([id, [, pic, name]]) => `<button type="button" data-page="${id}" aria-pressed="${id === page}">${icon(pic)}${name}</button>`).join('')}<button type="button" data-more>${icon('lock')}الباقي</button></nav>`
+      }
+      root.addEventListener('click', ({ target }) => {
+        const d = target.closest('button')?.dataset
+        if (!d) return
+        if ('more' in d) return $('#more').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+        if (d.page) page = d.page
+        if (d.at) at = +d.at
+        if (d.line) { const [g, sum] = d.line.split(',').map(Number); bill.push([products[at][0], g, sum]); paid = 0 }
+        if (d.drop) { bill.splice(+d.drop, 1); paid = 0 }
+        if (d.paid) paid = +d.paid
+        draw()
+      })
+      draw()
+    }
+
+    // Arrivals. What was already scrolled past is simply in place.
+    if (!calm && 'IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((entries) => {
+        for (const { isIntersecting, target } of entries) if (isIntersecting) { seen.unobserve(target); target.classList.add('come'); target.classList.remove('yet') }
+      }, { rootMargin: '99999px 0px -8% 0px' })
+      for (const el of $$('[data-come]')) { el.classList.add('yet'); seen.observe(el) }
+    }
+  </script>
+</body>
+</html>
