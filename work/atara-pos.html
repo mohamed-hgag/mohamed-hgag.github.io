@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atara POS case study · Mohamed Hgag</title>
+  <meta name="description" content="How an offline Arabic point of sale lets spice shops sell by the money, not only the weight.">
+  <meta name="theme-color" content="#fbfbfd">
+  <link rel="canonical" href="https://mohamed-hgag.github.io/work/atara-pos.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mohamed-hgag.github.io/work/atara-pos.html">
+  <meta property="og:title" content="Atara POS case study · Mohamed Hgag">
+  <meta property="og:description" content="How an offline Arabic point of sale lets spice shops sell by the money, not only the weight.">
+  <meta property="og:site_name" content="Mohamed Hgag">
+  <meta property="og:image" content="https://mohamed-hgag.github.io/assets/images/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Hgag, Product Builder at Hgag Studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../assets/images/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=44bebb5c">
+  <script>
+    // Runs before the page is drawn, so the saved mode never flashes.
+    (() => {
+      const root = document.documentElement
+      let mode
+      try { mode = localStorage.getItem('mode') } catch {}
+      if (mode !== 'light' && mode !== 'dark') mode = 'system'
+      root.classList.add('js')
+      root.dataset.mode = mode
+      root.dataset.theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode
+    })()
+  </script>
+  <script defer src="../assets/site.js?v=ecd6609b"></script>
+  <script defer src="../assets/demo.js?v=ea1dc991"></script>
+</head>
+<body class="bg-canvas font-sans text-ink">
+
+  <header class="topbar">
+    <nav class="nav nav-case" aria-label="Case study">
+      <a class="nav-back" href="../index.html#work" aria-label="Back to all work"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg><span>Work</span></a>
+      <span class="nav-line block!"></span>
+      <div class="nav-tabs">
+        <a class="nav-link" href="#overview" aria-current="true">Overview</a>
+        <a class="nav-link" href="#problem">Problem</a>
+        <a class="nav-link" href="#solution">Solution</a>
+        <a class="nav-link" href="#reliability">Reliability</a>
+        <a class="nav-link" href="#demo">Demo</a>
+      </div>
+      <span class="nav-line"></span>
+      <button type="button" class="mode" aria-label="Switch to dark mode"><svg class="mode-sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="mode-moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="mx-auto max-w-5xl px-6 pt-12 pb-10 sm:pt-16 sm:pb-12">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <p class="text-[15px] font-medium">Atara POS <span class="text-muted">· December 2026</span></p>
+        <span class="badge badge-good">Working product</span>
+      </div>
+      <h1 class="case-h1">A till that sells by price, not only by weight</h1>
+      <p class="lead mt-5 max-w-3xl text-pretty">An offline Arabic point of sale for the attara, Egypt’s spice and dry-goods shop, where people ask for “EGP 20 of pepper”. Built so a cashier can serve a queue without touching the mouse.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3"><a class="btn-dark" href="#demo">Try the demo</a><ul class="flex flex-wrap gap-2" aria-label="Runs on"><li class="platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.13-3.86 2.22-3.92-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84s2.01.84 3.39.81c1.4-.02 2.28-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13ZM14.47 4.91c.71-.87 1.2-2.07 1.06-3.27-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.59 3.05-1.46Z"/></svg>macOS</li><li class="platform"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3v-6ZM11.6 4.3 21 3v8.5h-9.4V4.3ZM3 12.6h7.5v7.1L3 18.6v-6Zm8.6 0H21V21l-9.4-1.3v-7.1Z"/></svg>Windows</li></ul></div>
+    </section>
+    <div class="mx-auto max-w-5xl px-6"><div class="stage stage-sage"><figure class="window stage-window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Atara POS</span></div><img src="../assets/images/atara-sale.webp" width="1920" height="1193" class="block h-auto w-full" alt="The sale screen: numbered products on the right, the open bill and a large total of EGP 288 on the left"></figure></div></div>
+    <div class="mx-auto max-w-5xl px-6 pt-10">
+      <dl class="brief">
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1zM14 7l3 3"/></svg>Role</dt><dd>Product, design and build</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5.5 12v8h13v-8M10 20v-4.500h4V20"/></svg>Studio</dt><dd>Hgag Studio</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.500" width="14" height="10.500" rx="1.800"/><path d="M2.500 19h19"/></svg>Version</dt><dd>1.0 for macOS and Windows</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l8.500 4.500-8.500 4.500L3.500 8zM3.500 12l8.500 4.500 8.500-4.500M3.500 16l8.500 4.500 8.500-4.500"/></svg>Stack</dt><dd>Electron, React, TypeScript, SQLite</dd></div>
+      </dl>
+    </div>
+    <section id="problem" class="case">
+      <div class="case-in">
+        <p class="case-label">Problem</p>
+        <h2 class="case-title"><span class="block">Customers name a price.</span> Tills ask for grams.</h2>
+        <p class="case-text">In an attara almost everything is sold loose. One customer asks for a quarter kilo of cumin. The next puts down a note and asks for 20 Egyptian pounds (EGP 20) of black pepper. A typical till only understands the first one, so the cashier does the division in their head while the queue waits.</p>
+        <h3 class="case-sub">One sale, three places to lose time</h3>
+        <ul class="notes md:grid-cols-3" data-reveal>
+          <li class="flow"><div class="flow-top"><span>1</span><h4>Finding the item</h4></div><div><span class="mark mark-bad"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M5.5 5.500l5 5M10.500 5.500l-5 5"/></svg>Friction</span><p>A queue leaves no time to look through a long list.</p></div><div class="flow-good"><span class="mark mark-good"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.700 8.300l2.300 2.300 4.300-4.800"/></svg>Answer</span><p>Best sellers are on the first screen, each with a short number to type.</p></div></li>
+          <li class="flow"><div class="flow-top"><span>2</span><h4>Getting the weight</h4></div><div><span class="mark mark-bad"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M5.5 5.500l5 5M10.500 5.500l-5 5"/></svg>Friction</span><p>The customer names an amount, so someone has to divide.</p></div><div class="flow-good"><span class="mark mark-good"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.700 8.300l2.300 2.300 4.300-4.800"/></svg>Answer</span><p>Every amount shows the grams it buys. EGP 20 of pepper is 38 grams.</p></div></li>
+          <li class="flow"><div class="flow-top"><span>3</span><h4>Giving the change</h4></div><div><span class="mark mark-bad"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M5.5 5.500l5 5M10.500 5.500l-5 5"/></svg>Friction</span><p>The change is counted while the next customer waits.</p></div><div class="flow-good"><span class="mark mark-good"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.700 8.300l2.300 2.300 4.300-4.800"/></svg>Answer</span><p>Likely notes are suggested, with the change written under each one.</p></div></li>
+        </ul>
+      </div>
+    </section>
+    <section id="solution" class="case">
+      <div class="case-in">
+        <p class="case-label">Solution</p>
+        <h2 class="case-title">Built around how the shop already sells</h2>
+        <p class="case-text">After picking a product, the cashier gets a pad that follows the number keys. A sale is two or three key presses.</p>
+        <div class="shot" data-reveal><figure class="window relative"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Atara POS</span></div><div class="relative"><img src="../assets/images/atara-pad.webp" width="1920" height="1193" loading="lazy" decoding="async" class="block h-auto w-full" alt="Buttons for EGP 5, 10 and 20 showing 36, 71 and 143 grams of coriander, with weight buttons below and the open bill on the left"><span class="pin" style="left:98.1%;top:39.7%" aria-hidden="true">1</span><span class="pin" style="left:98.1%;top:55.8%" aria-hidden="true">2</span><span class="pin" style="left:1.9%;top:66%" aria-hidden="true">3</span></div></figure></div>
+        <ul class="notes md:grid-cols-3" data-reveal>
+          <li class="note"><h3><span>1</span>Money first</h3><p>EGP 5, 10 and 20 lead the pad, each showing the grams it buys.</p></li>
+          <li class="note"><h3><span>2</span>Weight second</h3><p>Quarter, half and full kilo come next, each showing its price.</p></li>
+          <li class="note"><h3><span>3</span>A total that holds</h3><p>The bill keeps the exact amount the customer asked for. The weight is worked out from it.</p></li>
+        </ul>
+        <div class="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2">
+          <div data-reveal><div class="shot mt-0!"><figure class="window relative"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Atara POS</span></div><div class="relative aspect-4/3 overflow-hidden"><img src="../assets/images/atara-pay.webp" width="1920" height="1193" loading="lazy" decoding="async" class="absolute h-auto max-w-none" style="width:147%;left:-23.5%;top:-10.9%" alt="The payment window: a total of 298, 400 paid, and EGP 102 change"></div></figure></div><h3 class="case-sub mt-6!">Say the change first</h3><p class="case-text">EGP 298 due, 400 handed over, 102 back. The change gets its own highlighted line, so the cashier reads it out instead of counting.</p></div>
+          <div data-reveal><div class="shot mt-0!"><figure class="window relative"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Atara POS</span></div><div class="relative aspect-4/3 overflow-hidden"><img src="../assets/images/atara-dashboard.webp" width="1920" height="1193" loading="lazy" decoding="async" class="absolute h-auto max-w-none" style="width:126.5%;left:0;top:0" alt="The manager dashboard with today’s sales, a 14-day bar chart and best sellers, using practice data"></div></figure></div><h3 class="case-sub mt-6!">Give the owner one calm page</h3><p class="case-text">Today’s sales and profit come first. Below them are the two lists that need action: what is running out, and what is about to expire.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="reliability" class="case">
+      <div class="case-in">
+        <p class="case-label">Reliability</p>
+        <h2 class="case-title">It keeps selling when the internet doesn’t</h2>
+        <p class="case-text">A shop can’t close because the connection did. These four decisions sit under every screen.</p>
+        <ul class="notes sm:grid-cols-2" data-reveal>
+          <li class="note"><h3>No network, by design</h3><p>Fonts, icons and data all live on the machine.</p></li>
+          <li class="note"><h3>A power cut costs nothing</h3><p>The open bill is saved on every change, and a completed sale is on disk before the cashier sees it.</p></li>
+          <li class="note"><h3>Whole numbers only</h3><p>Money is stored in piasters and weight in grams, so totals never drift by a rounding error.</p></li>
+          <li class="note"><h3>Stock you can trace</h3><p>Every movement is added to a ledger and never edited. A return is its own record, so the history always explains the balance.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section id="demo" class="case">
+      <div class="case-in">
+        <p class="case-label">Demo</p>
+        <h2 class="case-title">Run the shop yourself</h2>
+        <div class="demo-full">
+          <p class="case-text">These are the app’s own screens, not a mockup. Three of its 12 pages are open here, in Arabic, on an invented shop. I show the rest live, so <a class="link" href="https://wa.me/201064622815?text=Hi%20Mohamed%2C%20I%20tried%20the%20Atara%20POS%20demo%20and%20I%E2%80%99d%20like%20to%20see%20the%20full%20version." target="_blank" rel="noopener">ask me for the full demo</a>.</p>
+          <div class="demo-tabs" role="group" aria-label="Pages to try">
+            <button type="button" data-open="dashboard">Dashboard</button>
+            <button type="button" data-open="pos">Sale screen</button>
+            <button type="button" data-open="expiry">Expiry dates</button>
+          </div>
+          <p class="demo-hint" aria-live="polite"></p>
+          <div class="demo-wide">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Atara POS</span></div>
+              <div class="demo-frame"></div>
+            </div>
+            <p class="demo-note"><span>Everything runs in your browser on sample data. Close the page and it’s gone.</span><a class="link" href="./atara-demo/index.html" target="_blank" rel="noopener">Open it in its own tab</a></p>
+          </div>
+        </div>
+        <div class="demo-phone">
+        <p class="case-text">The app is made for the shop’s computer. On this screen you can try a light version of its sale page. Open this page on a laptop to try three of the real ones.</p>
+        <ol class="steps">
+          <li>Pick a product</li>
+          <li>Tap green to sell by money, white by weight</li>
+          <li>Tap a note to see the change</li>
+        </ol>
+      <div class="window mt-10">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Atara POS</span></div>
+        <div id="pos" lang="ar" dir="rtl" class="font-arabic grid min-h-[30rem] bg-[#f5f4f0] text-[#1f2933]"></div>
+      </div>
+        <p class="mt-4 text-[13px] text-pretty text-muted">Prices are sample data. Nothing you do here is saved or sent.</p>
+        </div>
+        <h3 class="case-sub">What comes next</h3>
+        <p class="case-text">Version 1.0 is built and ready for its first shops. There, I’ll compare the time of a sale before and after, and how often the cashier still needs a calculator.</p>
+      </div>
+    </section>
+    <section class="case" aria-labelledby="next">
+      <div class="case-in">
+        <h2 id="next" class="case-sub mt-0!">Next project</h2>
+        <article class="project next" data-reveal>
+          <a class="project-cover" href="./amazon-pdp.html" tabindex="-1" aria-hidden="true"></a>
+          <a class="stage stage-dusk" href="./amazon-pdp.html" tabindex="-1" aria-hidden="true"><span class="split"><b>Before</b><span class="split-phone"><img src="../assets/images/amazon-iphone-before.webp" width="848" height="1744" loading="lazy" decoding="async" alt=""><img src="../assets/images/amazon-iphone-after.webp" width="848" height="1744" loading="lazy" decoding="async" alt=""><i></i></span><b>After</b></span></a>
+          <div class="project-text">
+            <div>
+              <div class="project-meta"><span class="badge">Concept</span><span>May 2026</span></div>
+              <h3 class="project-title">Amazon PDP Redesign</h3>
+              <p class="project-line">A mobile product page that asks less of shoppers, with Add to cart 20% closer.</p>
+            </div>
+            <div class="project-actions"><a class="btn-dark" href="./amazon-pdp.html" aria-label="Read Case Study: Amazon PDP Redesign">Read Case Study <svg class="go" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="go-line" pathLength="1" d="M2 8h8"/><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-theme="dark">
+    <div class="footer-in">
+      <div class="footer-top">
+        <div>
+          <p class="footer-line">Think it through. <span class="block">Then build it.</span></p>
+          <div class="footer-mail">
+            <a href="mailto:mh.busineess@gmail.com">mh.busineess@gmail.com</a>
+            <button type="button" class="copy" data-copy="mh.busineess@gmail.com" aria-label="Copy email address">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="3"/><path d="M15.5 8.5v-2a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2"/></svg>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </button>
+            <span class="copy-note" role="status"></span>
+          </div>
+        </div>
+        <nav aria-label="Pages">
+          <h2 class="footer-title">Explore</h2>
+          <a class="footer-link" href="../index.html#work">Work</a>
+          <a class="footer-link" href="../about.html">About</a>
+          <a class="footer-link" href="../resume.html">Resume</a>
+        </nav>
+        <nav aria-label="Hgag Studio pages">
+          <h2 class="footer-title">Hgag Studio</h2>
+          <a class="footer-link" href="https://www.linkedin.com/company/hgagstudio" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+          <a class="footer-link" href="https://www.facebook.com/hgagstudio" target="_blank" rel="noopener">Facebook <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+        </nav>
+        <nav aria-label="Contact">
+          <h2 class="footer-title">Connect</h2>
+          <a class="footer-link" href="https://www.linkedin.com/in/mohamedhgag" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+          <a class="footer-link" href="https://wa.me/201064622815?text=Hi%20Mohamed%2C%20I%27m%20interested%20in%20working%20with%20Hgag%20Studio" target="_blank" rel="noopener">WhatsApp <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+        </nav>
+      </div>
+      <div class="footer-end">
+        <p>© <span data-year>2026</span> Hgag Studio</p>
+        <div class="clock" data-clock>
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="18.5" stroke-width="1.5" opacity="0.3"/><path d="M20 4.75v1.5M35.25 20h-1.5M20 35.25v-1.5M4.75 20h1.5" stroke-width="1.5" opacity="0.5"/><path class="clock-hour" d="M20 20v-7.5" stroke-width="2.5"/><path class="clock-minute" d="M20 20V8.5" stroke-width="1.5"/><circle cx="20" cy="20" r="2" fill="currentColor" stroke="none"/></svg>
+          <p><b>Based in Cairo, Egypt</b><span></span></p>
+        </div>
+      </div>
+    </div>
+    <p class="footer-mark" aria-hidden="true">Hgag Studio</p>
+  </footer>
+</body>
+</html>

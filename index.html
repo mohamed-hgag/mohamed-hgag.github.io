@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mohamed Hgag · Product Builder</title>
+  <meta name="description" content="Mohamed Hgag designs and builds e-commerce experiences, desktop SaaS and point-of-sale systems at Hgag Studio.">
+  <meta name="theme-color" content="#fbfbfd">
+  <link rel="canonical" href="https://mohamed-hgag.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mohamed-hgag.github.io/">
+  <meta property="og:title" content="Mohamed Hgag · Product Builder">
+  <meta property="og:description" content="Building products that feel obvious. E-commerce, desktop SaaS and point of sale.">
+  <meta property="og:site_name" content="Mohamed Hgag">
+  <meta property="og:image" content="https://mohamed-hgag.github.io/assets/images/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Hgag, Product Builder at Hgag Studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Hgag","jobTitle":"Product Builder","url":"https://mohamed-hgag.github.io/","image":"https://mohamed-hgag.github.io/assets/images/photo.webp","worksFor":{"@type":"Organization","name":"Hgag Studio","sameAs":["https://www.linkedin.com/company/hgagstudio","https://www.facebook.com/hgagstudio"]},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"sameAs":["https://www.linkedin.com/in/mohamedhgag"]}</script>
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="icon" href="./assets/images/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css?v=44bebb5c">
+  <script>
+    // Runs before the page is drawn, so the saved mode never flashes.
+    (() => {
+      const root = document.documentElement
+      let mode
+      try { mode = localStorage.getItem('mode') } catch {}
+      if (mode !== 'light' && mode !== 'dark') mode = 'system'
+      root.classList.add('js')
+      root.dataset.mode = mode
+      root.dataset.theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode
+    })()
+  </script>
+  <script defer src="./assets/site.js?v=ecd6609b"></script>
+</head>
+<body class="flex min-h-dvh flex-col bg-canvas font-sans text-ink">
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home nav-swap" href="#top" aria-label="Mohamed Hgag, home">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 11 8.5-7 8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg>
+        <img src="./assets/images/photo.webp" alt="" width="36" height="36" class="size-9 rounded-full object-cover">
+      </a>
+      <span class="nav-line"></span>
+      <a class="nav-link" href="#work" aria-current="page">Work</a>
+      <a class="nav-link" href="./about.html">About</a>
+      <a class="nav-link" href="./resume.html">Resume</a>
+      <span class="nav-line"></span>
+      <button type="button" class="mode" aria-label="Switch to dark mode"><svg class="mode-sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="mode-moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <section class="hero">
+      <!-- The photo shrinks into the navigation on scroll: see assets/site.js -->
+      <div class="hero-photo"><img src="./assets/images/photo.webp" width="112" height="112" alt="Mohamed Hgag"></div>
+      <h1 class="hero-title"><span class="hero-hello">Assalamu alaikum from Egypt,</span> <span class="whitespace-nowrap">I’m Mohamed Hgag.</span> <span class="block">Product Builder at <span class="studio">Hgag Studio</span></span></h1>
+      <p class="lead mt-5 max-w-3xl text-pretty">I design and build <span class="whitespace-nowrap">e-commerce</span>, SaaS and <span class="whitespace-nowrap">point-of-sale</span> products that feel obvious to use, from the first problem to the working build.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a class="btn-dark chat" href="https://www.linkedin.com/in/mohamedhgag" target="_blank" rel="noopener" aria-label="Let’s chat on LinkedIn"><span>Let’s chat</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.55h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.8-2.84-1.81 0-2.09 1.35-2.09 2.75V21H9.5V9.75Z"/></svg></a>
+        <a class="btn-soft chat" href="mailto:mh.busineess@gmail.com"><span>Send email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 7.3 5.4a2 2 0 0 0 2.4 0L20.5 7"/></svg></a>
+        <a class="hero-proof" href="#testimonials"><span class="faces" aria-hidden="true"><img src="assets/images/avatars/waleed.svg" alt="" width="36" height="36"><img src="assets/images/avatars/noha.svg" alt="" width="36" height="36"><img src="assets/images/avatars/zeeshan.svg" alt="" width="36" height="36"><img src="assets/images/avatars/jiangyue.svg" alt="" width="36" height="36"></span><span><b>32 reviews</b> from 6 countries</span></a>
+      </div>
+      <a class="hero-more" href="#work" aria-label="See my work"><span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></span></a>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <h2 id="work-title" class="h2">Work</h2>
+      <p class="lead mt-3 mb-8 text-pretty">Products and concepts, each from problem to solution.</p>
+
+      <div class="grid gap-6 md:grid-cols-2">
+      <article class="project" data-reveal>
+        <a class="project-cover" href="./work/atara-pos.html" tabindex="-1" aria-hidden="true"></a>
+        <a class="stage stage-sage" href="./work/atara-pos.html" tabindex="-1" aria-hidden="true">
+          <span class="window stage-window">
+            <span class="window-bar"><i></i><i></i><i></i><span>Atara POS</span></span>
+            <img src="./assets/images/atara-pad.webp" width="1920" height="1193" class="block h-auto w-full" alt="">
+          </span>
+        </a>
+        <div class="project-text">
+          <div>
+            <div class="project-meta"><span class="badge badge-good">Working product</span><span>December 2026</span></div>
+            <h3 class="project-title">Atara POS</h3>
+            <p class="project-line">A desktop point of sale for Egyptian spice shops that turns EGP 20 of pepper into 38 grams.</p>
+          </div>
+          <div class="project-actions">
+            <a class="btn-dark" href="./work/atara-pos.html" aria-label="Read Case Study: Atara POS">Read Case Study <svg class="go" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="go-line" pathLength="1" d="M2 8h8"/><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a>
+            <a class="btn-soft tap" href="./work/atara-pos.html#demo" aria-label="Try Demo: Atara POS"><span>Try Demo</span><svg class="tap-icon" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.200 2.800 13 6.700 8.700 8.500 6.900 12.900z"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-reveal>
+        <a class="project-cover" href="./work/amazon-pdp.html" tabindex="-1" aria-hidden="true"></a>
+        <a class="stage stage-dusk" href="./work/amazon-pdp.html" tabindex="-1">
+          <span class="split"><b>Before</b><span class="split-phone"><img src="./assets/images/amazon-iphone-before.webp" width="848" height="1744" alt="Before: large color, capacity and AppleCare cards fill the iPhone screen"><img src="./assets/images/amazon-iphone-after.webp" width="848" height="1744" alt="After: at the same scroll position, the options are three short rows and Add to cart is visible"><i></i></span><b>After</b></span>
+        </a>
+        <div class="project-text">
+          <div>
+            <div class="project-meta"><span class="badge">Concept</span><span>May 2026</span></div>
+            <h3 class="project-title">Amazon PDP Redesign</h3>
+            <p class="project-line">A mobile product page that asks less of shoppers, with Add to cart 20% closer.</p>
+          </div>
+          <div class="project-actions">
+            <a class="btn-dark" href="./work/amazon-pdp.html" aria-label="Read Case Study: Amazon PDP Redesign">Read Case Study <svg class="go" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="go-line" pathLength="1" d="M2 8h8"/><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section section-last" aria-labelledby="testimonials-title">
+      <div class="quotes-head" data-reveal>
+        <div>
+          <h2 id="testimonials-title" class="h2">Testimonials</h2>
+          <p class="lead mt-3 text-pretty">From people I’ve worked with and taught.</p>
+        </div>
+        <ul class="proof">
+          <li><b>100%</b><span>recommended</span> 19 client reviews</li>
+          <li><b>5.0<svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1.200l2.060 4.330 4.740.62-3.470 3.300.87 4.700L8 11.850 3.800 14.150l.87-4.700L1.200 6.150l4.740-.62z"/></svg></b><span>average rating</span> 16 Preply lesson reviews</li>
+        </ul>
+      </div>
+      <!-- The first list always shows. "See more" opens the second one. To add a card, copy one, and update the number on the button. -->
+      <ul class="quotes quotes-first">
+          <li class="quote" data-reveal>
+            <blockquote>Mohamed brings strong product thinking and clarity to e-commerce flows—turning complex requirements into clean, practical experiences.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/waleed.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Waleed</b>Owner of CarbyCart, Riyadh</p></div>
+          </li>
+          <li class="quote" data-reveal>
+            <blockquote>Working with Mohamed was straightforward and reliable; he focuses on real usability and clean execution without unnecessary complexity.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/ahmed-salem.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Ahmed Salem</b>CarbyCart, Riyadh</p></div>
+          </li>
+          <li class="quote" data-reveal>
+            <blockquote>The design quality and visual direction were on a level I hadn’t seen before—it immediately elevated how our restaurant presented itself.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/abdelrahman-m.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Abdelrahman Mohamed</b>Restaurant owner, Egypt</p></div>
+          </li>
+          <li class="quote" data-reveal>
+            <blockquote>Mohamed breaks down messy operational flows into clear, logical product decisions before touching visual polish. His systems mindset stands out.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/hassan.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Hassan Saeed</b>Senior System Designer, Egypt</p></div>
+          </li>
+          <li class="quote" data-reveal>
+            <blockquote>What sets Mohamed apart is how fast he moves from UX thinking to working execution—turning abstract requirements into tangible product builds.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/ahmed-islam.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Ahmed Islam</b>Senior Product Designer, Egypt</p></div>
+          </li>
+          <li class="quote" data-reveal>
+            <blockquote>Professional to deal with, gracious with the client, and patient in getting the work done to the best quality. I was truly lucky and honored to work with you.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/noha.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Noha El Sedawy</b>Facebook review, Egypt</p></div>
+          </li>
+      </ul>
+      <div class="quotes-more" id="more-quotes"><div>
+        <ul class="quotes">
+          <li class="quote">
+            <blockquote>His work is truly superb, not to mention his manners and character. And he is very committed to his deadlines.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/yasser.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Yasser Gad</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>He provides amazing, high-quality resources that make learning so much easier and more enjoyable. … He’s also very open to suggestions and happily adapts materials to suit my needs, which makes a huge difference.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/nas.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Nas</b>Preply student, London, UK</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>One of the best people I have dealt with. Very professional in how he treats people and how he treats his work, and very experienced. His work is really great, advanced and fresh.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/karim.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Karim Sayed</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>My logo is so distinctive, and I still love it to this day, every time it goes on my photos! Really, thank you so much.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/warda.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Warda Khaled</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Very fast, inventive in his design, and precise. Highly efficient work.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/essam.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Essam Mohamed</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Mohamed is knowledgeable, enthusiastic, and patient. … He had his own crafted materials which can compete with any professional book from the market.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/anonymous.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Anonymous</b>Preply student</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Such an amazing, hardworking, and smart person. I highly recommend him for his talent, commitment, and for sure his outstanding performance.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/eman.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Eman Abdelmohsen</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Excellent, and a great designer, with taste in how he deals with people and quality in the work. I recommend working with him. Five stars.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/tasneem.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Tasneem M.</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>His explanations and structured materials make complex topics easy to follow and practical to apply in real conversations.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/nadia.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Nadia</b>Arabic student, Belgium</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Wonderful, professional work in a short time, and respectful to deal with. Thank you.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/nihal.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Nihal Medhat</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Great teacher. Very prepared with his own well crafted materials. I am progressing very quickly. Recommend to anyone and any level - from absolute beginners to those brushing up.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/zeeshan.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Zeeshan</b>Preply student, London, UK</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Wonderful work, with speed and quality.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/om-mahmoud.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Om Mahmoud</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>In the shortest time you bring out your best and create something brilliant, and the logo is great. The best thing about you is that your photos are mysterious, not like the rest. You really have a feel for perfecting a photo.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/shehab.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Shehab Allam</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Mohamed has a remarkable way of making Arabic click. Every lesson is meaningful, focused, and connected to real life. … Thanks to his guidance, I can now understand and hold real conversations in Arabic as it is spoken by native speakers.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/anonymous.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Anonymous</b>Preply student</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>I swear you are the best at editing, and the logo is really so beautiful. May God grant you success in what is coming.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/safy.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Safy Mohammed</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>It’s clear that he prepares every lesson with great dedication and care — everything is well organized, personalized, and fun at the same time.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/anonymous.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Anonymous</b>Preply student</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Your work is excellent and your design is gorgeous. I wish you luck and success. You deserve all the best.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/sema.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Sem Sema</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Mohamed is a very ambitious person. I dealt with you for a while, and you were respectful and of good character. May God always grant you success.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/nour.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Nour Elhoda</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Very enthusiastic and delightful approach to learning. Mohamed brings a great attitude and a happy experience, where he encourages you to recall before guiding you to the words or phrases.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/meelad.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Meelad</b>Preply student, Canada</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>The logo is honestly amazing and the edit is lovely. May God grant you success and make you the biggest photographer in all of Egypt.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/abdallah.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Abdallah Omar</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Mashallah, truly. Your work is very respectable. May God bless you and always grant you success.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/ahmed-a.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Ahmed Abdelwahab</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>His classes are very interesting, and he uses role play to help me better consolidate the vocabulary I’ve learned.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/jiangyue.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Jiangyue</b>Preply student, China</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>The work is very beautiful, mashallah. May God always grant you success, from one success to the next.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/aya.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Aya Mostafa</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>This world-class level is yours. 5/5.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/makky.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Mohamed A. Makky</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Wonderful work. Good luck, God willing.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/abdelrahman-a.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Abdelrahman Ahmed</b>Facebook review, Egypt</p></div>
+          </li>
+          <li class="quote">
+            <blockquote>Mashallah, Hego. May God bless you and grant you success.</blockquote>
+            <div class="quote-by"><img class="avatar" src="assets/images/avatars/khaled.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Khaled Attia</b>Facebook review, Egypt</p></div>
+          </li>
+        </ul>
+      </div></div>
+      <div class="quotes-end">
+        <button type="button" class="quotes-toggle" aria-expanded="false" aria-controls="more-quotes"><span class="faces" aria-hidden="true"><img src="assets/images/avatars/warda.svg" alt="" width="40" height="40"><img src="assets/images/avatars/karim.svg" alt="" width="40" height="40"><img src="assets/images/avatars/jiangyue.svg" alt="" width="40" height="40"><img src="assets/images/avatars/zeeshan.svg" alt="" width="40" height="40"><img src="assets/images/avatars/eman.svg" alt="" width="40" height="40"></span><span class="quotes-label">See <b>26 more</b> reviews</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.500 6 4.500 4.500L12.500 6"/></svg></button>
+        <p>Some reviews are shortened, and Arabic ones are translated. Portraits are illustrations.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-theme="dark">
+    <div class="footer-in">
+      <div class="footer-top">
+        <div>
+          <p class="footer-line">Think it through. <span class="block">Then build it.</span></p>
+          <div class="footer-mail">
+            <a href="mailto:mh.busineess@gmail.com">mh.busineess@gmail.com</a>
+            <button type="button" class="copy" data-copy="mh.busineess@gmail.com" aria-label="Copy email address">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="3"/><path d="M15.5 8.5v-2a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2"/></svg>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </button>
+            <span class="copy-note" role="status"></span>
+          </div>
+        </div>
+        <nav aria-label="Pages">
+          <h2 class="footer-title">Explore</h2>
+          <a class="footer-link" href="#work">Work</a>
+          <a class="footer-link" href="./about.html">About</a>
+          <a class="footer-link" href="./resume.html">Resume</a>
+        </nav>
+        <nav aria-label="Hgag Studio pages">
+          <h2 class="footer-title">Hgag Studio</h2>
+          <a class="footer-link" href="https://www.linkedin.com/company/hgagstudio" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+          <a class="footer-link" href="https://www.facebook.com/hgagstudio" target="_blank" rel="noopener">Facebook <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+        </nav>
+        <nav aria-label="Contact">
+          <h2 class="footer-title">Connect</h2>
+          <a class="footer-link" href="https://www.linkedin.com/in/mohamedhgag" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+          <a class="footer-link" href="https://wa.me/201064622815?text=Hi%20Mohamed%2C%20I%27m%20interested%20in%20working%20with%20Hgag%20Studio" target="_blank" rel="noopener">WhatsApp <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+        </nav>
+      </div>
+      <div class="footer-end">
+        <p>© <span data-year>2026</span> Hgag Studio</p>
+        <div class="clock" data-clock>
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="18.5" stroke-width="1.5" opacity="0.3"/><path d="M20 4.75v1.5M35.25 20h-1.5M20 35.25v-1.5M4.75 20h1.5" stroke-width="1.5" opacity="0.5"/><path class="clock-hour" d="M20 20v-7.5" stroke-width="2.5"/><path class="clock-minute" d="M20 20V8.5" stroke-width="1.5"/><circle cx="20" cy="20" r="2" fill="currentColor" stroke="none"/></svg>
+          <p><b>Based in Cairo, Egypt</b><span></span></p>
+        </div>
+      </div>
+    </div>
+    <p class="footer-mark" aria-hidden="true">Hgag Studio</p>
+  </footer>
+</body>
+</html>
