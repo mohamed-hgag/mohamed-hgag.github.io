@@ -260,6 +260,10 @@
     .rest .said-by { display: block; margin-top: 0; padding-top: 1rem; columns: 19rem 3; column-gap: 1rem; }
     .rest li { break-inside: avoid; }
     .rest li:not(:last-child) { margin-bottom: 1rem; }
+    /* The English students' reviews are close in length, so they open in the same rows as the first three. */
+    #rest-ecc .said-by { display: grid; columns: auto; }
+    #rest-ecc li { margin-bottom: 0; background: var(--page); }
+    #rest-ecc li:nth-child(odd) { background: var(--lime-soft); }
     .rest.shut { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
     .rest-end { display: flex; justify-content: center; margin-top: 2rem; }
     .rest-btn { display: none; align-items: center; gap: 0.75rem; min-height: 3.75rem; padding: 0.375rem 0.5rem 0.375rem 1.5rem; border: 0; border-radius: 99rem; background: var(--tint); color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; transition: background 0.25s, transform 0.25s var(--ease); }
@@ -270,7 +274,7 @@
     .faces img { width: 2.75rem; height: 2.75rem; border: 2px solid var(--tint); border-radius: 50%; }
     .faces img + img { margin-inline-start: -0.875rem; }
     .group { margin-top: 2rem; }
-    .said-by + .group { margin-top: clamp(3rem, 6vw, 4.5rem); }
+    .rest-end + .group { margin-top: clamp(3rem, 6vw, 4.5rem); }
     .group + p { color: var(--soft); }
 
     .faq-in { display: grid; gap: 2rem; }
@@ -303,13 +307,13 @@
 
     @media (width >= 40rem) {
       .packs, .said-by, .start { grid-template-columns: repeat(3, 1fr); }
-      .said-by.pairs { grid-template-columns: repeat(2, 1fr); }
       .foot { grid-template-columns: 1.3fr 1fr 1fr; }
     }
-    @media (40rem <= width < 60rem) { .packs, .said-by, .said-by.pairs, .start { grid-template-columns: 1fr; } }
+    @media (40rem <= width < 60rem) { .packs, .said-by, .start { grid-template-columns: 1fr; } }
     @media (width >= 60rem) {
-      .pairs li:nth-child(4n) { background: var(--page); }
-      .pairs li:nth-child(4n + 3) { background: var(--lime-soft); }
+      /* The open reviews of both groups are one size. */
+      section > div > .said-by, #rest-ecc .said-by { grid-auto-rows: 1fr; }
+      section > div > .said-by li, #rest-ecc li { min-height: 22rem; }
     }
     @media (width >= 48rem) {
       .in { width: min(100% - 4rem, 69rem); }
@@ -654,12 +658,19 @@
       <h2><mark>طلابي</mark> بيقولوا إيه؟</h2>
       <!-- To add a student, copy one card. The faces are drawn by design/avatars.py. -->
       <h3 class="group">طلاب الإنجليزي في كورس ECC</h3>
-      <ul class="said-by pairs">
+      <ul class="said-by">
+        <li><blockquote>أكتر حاجة فرقت معايا هي إني بطلت أخاف أتكلم إنجليزي وأغلط. كنت فاهم حاجات كتير بس بقف لما آجي أتكلم. مع محمد حجاج الموضوع بقى طبيعي جدًا ومفيهوش توتر خالص. شكرًا على صبرك وطريقتك المريحة.</blockquote><div class="by"><img src="./assets/images/avatars/hamouda.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Hamouda</b>مصر</p></div></li>
         <li><blockquote>قبل الكورس كان عندي شوية معلومات غلط عن اللغات. وبعد الكورس، بفضل الله ثم محمد حجاج، اتصححت كلها. مدرس شاطر، وبيعرف يتعامل معاك في جميع الأحوال، وبيشجعك دايمًا. هتتطور معاه جدًا، وأنصحك بيه.</blockquote><div class="by"><img src="./assets/images/avatars/zeyad.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Zeyad</b>مصر</p></div></li>
-        <li><blockquote>أسلوبه في الشرح سهل وشيق. استطاع أن يجعل عملية التعلّم أكثر سلاسة ومتعة، حتى أشعر بوضوح بالتطور الذي أحرزته في مستواي. شكرًا.</blockquote><div class="by"><img src="./assets/images/avatars/zena.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Zena</b>مصر</p></div></li>
-        <li><blockquote>ما شاء الله، والله قبول مش طبيعي، في إن الواحد مستني يستقبل منه المعلومة، بدل ما كنت بهرب منها. متأكد إنه مش هيكون واقف عند حتة معينة، هيفضل يكبر ويبقى أشطر وأشطر إن شاء الله.</blockquote><div class="by"><img src="./assets/images/avatars/ahmed-eslam.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Ahmed Eslam</b>مصر</p></div></li>
-        <li><blockquote>أولًا، إنت رائع في شغلك، وأعز صاحب ليا. ده شغل احترافي بصراحة. شكرًا بجد يا أخويا على مجهودك ودعمك ووقتك معايا. أكيد اتطورت في كل حاجة. وقريب أشوفك الأحسن في مجالك في العالم إن شاء الله.</blockquote><div class="by"><img src="./assets/images/avatars/hosaini.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Hosaini</b>مصر</p></div></li>
+        <li><blockquote>الكورس ده مختلف عن أي كورس أخدته قبل كده، مفيش حفظ وجرامر تقيل على الفاضي. كل اللي بنتعلمه بنطبقه في مواقف حقيقية تنفعني في شغلي ويومي. بجد حسيت بفرق واضح في طريقتي وثقتي.</blockquote><div class="by"><img src="./assets/images/avatars/hassan.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Hassan</b>مصر</p></div></li>
       </ul>
+      <!-- Three stay open. The others go in here: add a card and update the number on the button. -->
+      <div class="rest" id="rest-ecc"><div><ul class="said-by">
+        <li><blockquote>بصراحة كنت بتشتت دايمًا وأنا بذاكر لوحدي ومش عارف أبدأ منين. محمد رتبلي الدنيا وخلى كل سيشن خفيفة وليها هدف واضح. بقيت أستنى وقت الكورس، ومبسوط جدًا بالنتيجة اللي وصلتلها.</blockquote><div class="by"><img src="./assets/images/avatars/mahmoud.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Mahmoud</b>مصر</p></div></li>
+        <li><blockquote>أسلوبه في الشرح سهل وشيق. استطاع أن يجعل عملية التعلّم أكثر سلاسة ومتعة، حتى أشعر بوضوح بالتطور الذي أحرزته في مستواي. شكرًا.</blockquote><div class="by"><img src="./assets/images/avatars/zena.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Zena</b>مصر</p></div></li>
+        <li><blockquote>ما شاء الله، والله قبول مش طبيعي، في إن الواحد مستني يستقبل منه المعلومة، بدل ما كنت بهرب منها. متأكد إنه مش هيكون واقف عند حتة معينة، هيفضل يكبر ويبقى أشطر وأشطر إن شاء الله.</blockquote><div class="by"><img src="./assets/images/avatars/ahmed-eslam.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Ahmed</b>مصر</p></div></li>
+        <li><blockquote>أولًا، إنت رائع في شغلك، وأعز صاحب ليا. ده شغل احترافي بصراحة. شكرًا بجد يا أخويا على مجهودك ودعمك ووقتك معايا. أكيد اتطورت في كل حاجة. وقريب أشوفك الأحسن في مجالك في العالم إن شاء الله.</blockquote><div class="by"><img src="./assets/images/avatars/hosaini.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Hosaini</b>مصر</p></div></li>
+      </ul></div></div>
+      <div class="rest-end"><button type="button" class="rest-btn" aria-expanded="false" aria-controls="rest-ecc"><span class="faces" aria-hidden="true"><img src="./assets/images/avatars/mahmoud.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><img src="./assets/images/avatars/zena.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><img src="./assets/images/avatars/hosaini.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span data-less="إخفاء الآراء">4 آراء كمان</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.500 6 4.500 4.500L12.500 6"/></svg></button></div>
       <h3 class="group">طلاب العربي على Preply</h3>
       <p>أجانب بيتعلموا عربي معايا، بنفس الأسلوب اللي هتتعلم بيه الإنجليزي.</p>
       <ul class="said-by">
@@ -670,7 +681,7 @@
       <!-- The rest open with the button. To add one, copy a card and update the number on the button. -->
       <div class="rest" id="rest"><div><ul class="said-by">
         <li><blockquote>تعلّم العربي المصري مع محمد من أحسن القرارات اللي خدتها في حياتي. أنا من أمريكا ولغتي الأولى الإنجليزي، ومحمد عنده طريقة مميزة بتخلّي العربي يدخل الدماغ. كل حصة ليها معنى، ومركزة، ومرتبطة بالحياة. قبل ما أشتغل معاه، اكتشفت إني كنت بتعلم العربي غلط، وبضيّع وقت كبير في خطوات مالهاش لازمة، زي أسابيع من تمارين الحروف. محمد اتعلم كذا لغة بنفسه، وفاهم فعلًا تعلّم لغة جديدة محتاج إيه. هو عارف سر تعلّم العربي، أو أي لغة، وأول ما تجرب طريقته هتفهم ليه طلابه بيتقدموا بالسرعة دي. مع محمد التقدم ثابت كل يوم، حتى في الأيام اللي مفيهاش حصة. وبفضل توجيهه بقيت أفهم وأتكلم محادثات حقيقية بالعربي، زي ما أهله بيتكلموه. إحساس رائع إني أشوف اللغة بقت طبيعية بالنسبة لي قد إيه.</blockquote><div class="by"><img src="./assets/images/avatars/mick.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Mick</b>أمريكا</p></div></li>
-        <li><blockquote>لما بدأت أتعلم عربي ماكنتش أعرف ولا كلمة، ودلوقتي بقيت أقول شوية كلام. محمد رائع. واضح إنه بيحضّر كل حصة بتفاني واهتمام كبير: كل حاجة منظمة، ومعمولة ليك مخصوص، وممتعة في نفس الوقت. هو مش بس بيشرح بوضوح، ده بيخلّي التعلم خفيف وممتع، وده بيفرق جدًا. شكرًا جدًا على كل مجهودك وصبرك. تعلّم العربي معاك كان تجربة جميلة فعلًا! بنصح بيه 10 من 10.</blockquote><div class="by"><img src="./assets/images/avatars/neline.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Neline</b>Preply</p></div></li>
+        <li><blockquote>لما بدأت أتعلم عربي ماكنتش أعرف ولا كلمة، ودلوقتي بقيت أقول شوية كلام. محمد رائع. واضح إنه بيحضّر كل حصة بتفاني واهتمام كبير: كل حاجة منظمة، ومعمولة ليك مخصوص، وممتعة في نفس الوقت. هو مش بس بيشرح بوضوح، ده بيخلّي التعلم خفيف وممتع، وده بيفرق جدًا. شكرًا جدًا على كل مجهودك وصبرك. تعلّم العربي معاك كان تجربة جميلة فعلًا! بنصح بيه 10 من 10.</blockquote><div class="by"><img src="./assets/images/avatars/neline.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Neline</b>البرازيل</p></div></li>
         <li><blockquote>إنك تلاقي المدرس المناسب وسط أكتر من 1800 مدرس ده تحدي. ومش هتقدر تاخد حصة تجريبية مع كلهم، فلما تلاقي حد كويس زي محمد، امسك فيه، لأنه يستاهل وزنه دهب. محمد فاهم ومتحمس وصبور. ممكن يعيد نفس الكلمة مرة ورا مرة لحد ما تقولها صح. وعنده محتوى من تصميمه يقدر ينافس أي كتاب احترافي في السوق. الحصص ممتعة، في جو مريح، والوقت بيجري بسرعة. بستمتع بحصصه جدًا، وبنصح بيه بشدة يكون مدرسك الجاي.</blockquote><div class="by"><img src="./assets/images/avatars/dori.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Dori</b>السويد</p></div></li>
         <li><blockquote>محمد مدرس متميز فعلًا. بيقدّم محتوى رائع وعالي الجودة، بيخلّي التعلم أسهل وأمتع بكتير. دايمًا بياخد وقته عشان يجاوب على كل سؤال بوضوح، مهما كان صغير، وبصبر كبير. حصصه تفاعلية جدًا، وده بيخلّيني مركزة وبيساعدني أفهم بعمق. ومن أكتر الحاجات اللي بقدّرها تشجيعه: دايمًا بيحفّزني وبيساعدني أبني ثقتي في نفسي. وكمان بيرحب بالاقتراحات جدًا، وبيعدّل المحتوى بكل سرور على احتياجاتي، وده بيفرق جدًا. في المجمل، محمد مدرس استثنائي، وأنا ممتنة جدًا لدعمه وتفانيه.</blockquote><div class="by"><img src="./assets/images/avatars/nas.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Nas</b>لندن، بريطانيا</p></div></li>
         <li><blockquote>دي كانت تاني حصة ليا مع محمد، ولحد دلوقتي عاجبني أسلوبه في التدريس جدًا. بعد أول حصة اشتركت على طول وحجزت 12 حصة. شخصيته لطيفة، وحصصه بتشدّك جدًا جدًا، وبيحمّسني أوي. حاسة بجد إني هتكلم عربي أسرع ما كنت فاكرة!</blockquote><div class="by"><img src="./assets/images/avatars/faustina.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Faustina</b>أمريكا</p></div></li>
@@ -678,7 +689,7 @@
         <li><blockquote>ممتنة جدًا إني بتعلم العربي مع الأستاذ محمد. أسلوبه في التدريس بيشدّك وفعّال، وبيجمع بين الصبر والحماس الحقيقي للغة. شفت تقدم فعلًا في نطقي وفهمي، ودعمه بيخلّيني متشوقة أكتر أكمل رحلتي مع العربي. ما شاء الله!</blockquote><div class="by"><img src="./assets/images/avatars/amal.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Amal</b>لندن، بريطانيا</p></div></li>
         <li><blockquote>محمد متعاون وودود جدًا معايا لحد دلوقتي. تعلّم العربي معاه ممتع للغاية، وحاسس إني بتقدم كتير، فمستني أكمل معاه. متفهم ومرن في التدريس، وده بيخلّي كل حاجة أسهل وأريح بكتير. أكيد بنصح بيه لأي حد عايز يتعلم عربي في أي مستوى، لأن طريقته سهلة الفهم، وهيساعدك كل ما تلاقي صعوبة.</blockquote><div class="by"><img src="./assets/images/avatars/yussef.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Yussef</b>بريطانيا</p></div></li>
         <li><blockquote>التعلم معاه سهل جدًا. وبيبذل مجهود كبير في النطق وحركة الفم. وكمان بيعرف يحفّزك.</blockquote><div class="by"><img src="./assets/images/avatars/vicente.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Vicente</b>إسبانيا</p></div></li>
-        <li><blockquote>بستمتع بحصص محمد جدًا، لأنها بتركز أساسًا على المحادثة، وده بالظبط اللي كان نفسي فيه. لطيف جدًا، وبيرحب بكل أسئلتي (وهي كتير). نفسي أكمل التعلم معاه!</blockquote><div class="by"><img src="./assets/images/avatars/sole.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Sole</b>Preply</p></div></li>
+        <li><blockquote>بستمتع بحصص محمد جدًا، لأنها بتركز أساسًا على المحادثة، وده بالظبط اللي كان نفسي فيه. لطيف جدًا، وبيرحب بكل أسئلتي (وهي كتير). نفسي أكمل التعلم معاه!</blockquote><div class="by"><img src="./assets/images/avatars/sole.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Sole</b>إيطاليا</p></div></li>
         <li><blockquote>محمد مدرس عظيم. محضّر كويس جدًا، وبيمشي معاك في الحصة خطوة بخطوة بشكل ممتاز.</blockquote><div class="by"><img src="./assets/images/avatars/jonathan.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Jonathan</b>ألمانيا</p></div></li>
         <li><blockquote>محمد مهتم جدًا وكفء. وكمان شخصيته ودودة جدًا، وقضاء الوقت معاه والتعلم حاجة لطيفة.</blockquote><div class="by"><img src="./assets/images/avatars/samir.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Samir</b>ألمانيا</p></div></li>
         <li><blockquote>بحس براحة كبيرة في الحصة. محمد منتبه جدًا ومهتم.</blockquote><div class="by"><img src="./assets/images/avatars/ethem.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><p><b>Ethem</b>تركيا</p></div></li>
@@ -722,16 +733,18 @@
   </footer>
 
   <script>
-    // The rest of the reviews open and close with one button.
-    const rest = document.querySelector('#rest'), restButton = document.querySelector('.rest-btn')
-    rest.classList.add('shut')
-    restButton.style.display = 'inline-flex'
-    restButton.addEventListener('click', () => {
-      const open = !rest.classList.toggle('shut'), label = restButton.querySelector('[data-less]')
-      restButton.setAttribute('aria-expanded', open)
-      ;[label.textContent, label.dataset.less] = [label.dataset.less, label.textContent]
-      if (!open) restButton.scrollIntoView({ block: 'center' })
-    })
+    // Each button opens and closes the rest of its own group.
+    for (const button of document.querySelectorAll('.rest-btn')) {
+      const rest = document.getElementById(button.getAttribute('aria-controls')), label = button.querySelector('[data-less]')
+      rest.classList.add('shut')
+      button.style.display = 'inline-flex'
+      button.addEventListener('click', () => {
+        const open = !rest.classList.toggle('shut')
+        button.setAttribute('aria-expanded', open)
+        ;[label.textContent, label.dataset.less] = [label.dataset.less, label.textContent]
+        if (!open) button.scrollIntoView({ block: 'center' })
+      })
+    }
 
     // Every button opens a ready message with the three things Mohamed needs. A package button also names its package.
     for (const link of document.querySelectorAll('[data-chat]')) {
