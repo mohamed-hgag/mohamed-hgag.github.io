@@ -101,7 +101,7 @@
     .pick { display: grid; gap: 0.625rem; margin-top: 1.375rem; }
     .pick button { min-height: 3.5rem; padding: 0.5rem 1rem; border: 1.5px solid #46547c; border-radius: 1.125rem; background: none; color: #fff; font: 600 1.125rem/1.4 var(--latin); direction: ltr; transition: border-color 0.25s, background 0.25s; }
     .tell { margin-top: 1rem; color: #dfe4f0; text-wrap: pretty; }
-    .tell b { color: var(--lime); }
+    .tell b { color: var(--lime); white-space: nowrap; }
     .again { margin-top: 0.25rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 0.35em; }
 
     .you { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: var(--head); }
@@ -355,13 +355,32 @@
     }
     @media (width >= 60rem) {
       h1 { font-size: min(6vw, 4.375rem); }
-      .hero .in { grid-template-columns: 1fr 1fr; gap: 4rem; }
+      /* Beside the card the strong line is as wide as the headline, so the two read as one block. */
+      .lead { margin-top: 0.5rem; font-size: min(3.15vw, 2.3rem); }
+      .hero .sub { margin-top: 0.5rem; font-size: var(--text); }
+      .hero .btn { min-height: min(5.8vw, 4.25rem); font-size: var(--text); }
+      .trust { margin-top: 1.375rem; font-size: var(--small); }
+      .facts { margin-top: 1.75rem; }
+      .facts li { font-size: var(--small); }
+      /* One scale for both sides of the first screen: headline, strong line, question, then three sizes for everything else. */
+      .hero { --talk: min(2.05vw, 1.5rem); --text: min(1.9vw, 1.375rem); --small: min(1.62vw, 1.125rem); }
+      /* The card is as tall as the text beside it: its top meets the top of the headline letters, its bottom meets the last row. */
+      .hero .in { grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: stretch; }
+      .try { margin-top: min(1.6vw, 1.125rem); }
+      .try-in { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+      .try-head { gap: 1rem; }
+      .try-head img { width: min(5.6vw, 4rem); height: min(5.6vw, 4rem); }
+      .try-head b { font-size: var(--talk); }
+      .try-head span { font-size: var(--small); }
+      .try-in > .said { padding: 0.875rem 1.5rem; border-radius: 1.625rem 1.625rem 1.625rem 0.5rem; font-size: min(2.57vw, 1.875rem); }
+      .try .said.mine { padding: 0.75rem 1.5rem; font-size: var(--talk); }
+      .try .tell, .again { font-size: var(--small); }
       .nums { grid-template-columns: repeat(4, auto); justify-content: start; }
       .nums li:nth-child(3) { padding-inline-start: 1.5rem; border-inline-start: 2px solid var(--line); }
-      .try-in { padding: 2.25rem; }
-      .said, .pick { margin-top: 1.75rem; }
-      .pick { gap: 0.875rem; }
-      .pick button { min-height: 4rem; font-size: 1.1875rem; }
+      .try-in { padding: min(3.6vw, 2.75rem); }
+      .try .said, .pick { margin-top: 0; }
+      .pick { gap: 1rem; }
+      .pick button { min-height: min(7.9vw, 5.75rem); border-radius: 1.625rem; font-size: var(--talk); }
       .todo { grid-template-columns: repeat(3, 1fr); height: 100%; }
       .todo li { flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 10rem; padding: 1.125rem; border-radius: 1.375rem; font-size: 1.125rem; line-height: 1.5; }
       .show { padding: 1.5rem 2rem 2rem; }
@@ -932,7 +951,7 @@
     })
 
     const tell = [
-      'مفهومة، بس هتبان إنك حافظها من المدرسة. <b>What’s up?</b> مش سؤال عن صحتك، دي سلام زي "إيه الأخبار؟".',
+      'مفهومة، بس هتبان إنك حافظها من المدرسة. <b dir="ltr">What’s up?</b> مش سؤال عن صحتك، دي سلام زي "إيه الأخبار؟".',
       '<b>بالظبط كده.</b> معناها "مفيش جديد، قاعد رايق. وإنت؟". ودي من أول حصة في الكورس.'
     ]
     const pick = document.querySelector('.pick'), answer = document.querySelector('.answer'), again = answer.querySelector('.again')
