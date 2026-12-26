@@ -85,8 +85,8 @@
     .hero .in { display: grid; gap: 4rem; align-items: center; }
     /* Under the headline: what it is and what it spares you, quietly; then what you get, in one strong line. */
     .hero .sub { margin-top: 0.75rem; font-size: 1.0625rem; text-wrap: balance; }
-    .hero .sub > span { display: inline-block; }
-    .hero .sub b { display: block; margin-top: 0.25rem; color: var(--navy); font-size: clamp(0.9375rem, 4.15vw, 1.25rem); }
+    .hero .sub br { display: none; }
+    .hero .sub b { display: block; color: var(--navy); }
     .hero .btn { margin-top: 1.75rem; }
     .facts { display: flex; gap: 0.625rem; margin-top: 2rem; }
     .facts li { display: flex; align-items: center; gap: 0.625rem; font-weight: 700; }
@@ -421,6 +421,12 @@
       .try { width: 100%; max-width: 34rem; margin-inline: auto; }
     }
     @media (width < 48rem) {
+      /* On a phone the same words run on in three even lines: two quiet, then what you get. */
+      .hero .sub { font-size: clamp(1.0625rem, 5vw, 1.25rem); line-height: 1.65; white-space: nowrap; }
+      .hero .sub br { display: inline; }
+      .hero .sub b { display: inline; }
+      .hero .sub .how { color: var(--soft); font-weight: 500; }
+      .hero .sub .win { display: block; }
       .bar { padding-inline-start: 1.125rem; }
       /* Headings on a phone: a section title always leads, stays on one line where it can, and cards come clearly after it. */
       h2 { font-size: clamp(1.4375rem, 7.2vw, 2.25rem); }
@@ -569,7 +575,7 @@
     <div class="hero"><div class="in">
       <div>
         <h1>اتكلم إنجليزي من <mark>أول حصة</mark></h1>
-        <p class="sub">كورس ليك لوحدك، <span>من غير جرامر معقد ولا حفظ مالوش&nbsp;لازمة.</span> <b><span dir="ltr">100%</span>&nbsp;ممارسة، عشان تكسر حاجز الخوف وتتكلم&nbsp;بثقة.</b></p>
+        <p class="sub">كورس ليك لوحدك، من غير جرامر معقد <br>ولا حفظ مالوش لازمة. <b><span class="how"><span dir="ltr">100%</span> ممارسة،</span> <span class="win">عشان تكسر حاجز الخوف وتتكلم بثقة.</span></b></p>
         <a class="btn" data-chat><svg class="i" aria-hidden="true"><use href="#chat"/></svg>احجز حصة تجريبية</a>
         <!-- All the reviews on this page: 7 from ECC and 17 from Arabic students. Update the number with each new one. -->
         <a class="trust" href="#reviews"><span class="faces" aria-hidden="true"><img src="./assets/images/avatars/zeyad.svg" alt="" width="36" height="36" decoding="async"><img src="./assets/images/avatars/zena.svg" alt="" width="36" height="36" decoding="async"><img src="./assets/images/avatars/zeeshan.svg" alt="" width="36" height="36" decoding="async"></span><span><b>24 رأي</b> من حصصي اللايف</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 6 8 10.500 12.500 6"/></svg></a>
