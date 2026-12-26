@@ -65,10 +65,12 @@
 
     /* Navigation: one floating capsule of glass. The gray capsule inside follows the section on screen. */
     .top { position: sticky; top: 0.75rem; z-index: 9; height: 0; }
-    .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100% - 1.5rem, 71rem); height: 4rem; margin-inline: auto; padding-inline: 1.375rem 0.5rem; border-radius: 99rem; background: rgb(255 255 255 / 0.92); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 0 0 1px rgb(31 42 72 / 0.06), 0 8px 28px -12px rgb(31 42 72 / 0.18); }
+    /* The course name is English, so the bar reads from the left: name, menu, then the button on the right. */
+    .bar { direction: ltr; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100% - 1.5rem, 71rem); height: 4rem; margin-inline: auto; padding-inline: 1.375rem 0.5rem; border-radius: 99rem; background: rgb(255 255 255 / 0.92); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 0 0 1px rgb(31 42 72 / 0.06), 0 8px 28px -12px rgb(31 42 72 / 0.18); }
     .logo { display: flex; align-items: center; gap: 0.625rem; direction: ltr; font: 600 0.8125rem/1.2 var(--latin); text-align: left; text-decoration: none; white-space: nowrap; }
     .logo svg { flex: none; width: auto; height: 1.75rem; }
     .logo span { padding-left: 0.625rem; border-left: 1px solid #c9ccd6; }
+    .menu, .bar .btn { direction: rtl; }
     .menu { display: none; }
     .bar .btn { gap: 0.3em; min-height: 3rem; padding-inline: 1.375rem; background: var(--navy); color: #fff; font-size: 1rem; }
     .bar.on .btn { background: var(--lime); color: var(--navy); }
