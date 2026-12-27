@@ -203,6 +203,8 @@
     .pick { display: none; }
     .all { margin-top: clamp(3.5rem, 6vw, 5rem); padding: clamp(2rem, 3.6vw, 3rem) clamp(1rem, 3vw, 2.5rem); border-radius: clamp(1.5rem, 3vw, 2.25rem); background: var(--quiet); text-align: center; } .all ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; margin-top: 1.75rem; }
     .all li { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 0; justify-items: center; line-height: 1.55; } .all .i { width: 2rem; height: 2rem; margin: 0 auto 0.75rem; color: var(--teal); } .all b { display: block; font-size: 1.125rem; text-wrap: balance; } .all span { color: var(--soft); text-wrap: balance; }
+    .terms b { display: block; font-size: 1.375rem; line-height: 1.6; }
+    .terms + .after { margin-top: 1rem; }
     .after { max-width: 44rem; margin: 2rem auto 0; color: var(--ink); font-size: 1.125rem; text-align: center; text-wrap: balance; }
     .pages { margin-top: 0.75rem; } .pages summary { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: fit-content; min-height: 3rem; margin-inline: auto; padding-inline: 1.25rem; border-radius: 0.875rem; font-weight: 700; cursor: pointer; list-style: none; } .pages summary::-webkit-details-marker { display: none; } .pages summary .i { transition: transform 0.35s var(--ease); } .pages[open] summary .i { transform: rotate(180deg); }
     .pages table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; table-layout: fixed; } .pages :is(th, td) { height: 3.5rem; padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--line); text-align: center; line-height: 1.45; } .pages thead th { font-size: 1.125rem; } .pages th:first-child { width: 40%; } .pages tbody th { font-weight: 500; text-align: start; }
@@ -430,7 +432,7 @@
     </div></section>
 
     <section id="plans"><div class="in">
-      <div class="head"><h2>باقة على قد محلك. وتبقى ملكك.</h2><p class="lead">تدفع مرة واحدة، والبرنامج معاك على طول من غير اشتراك. ولما محلك يكبر، تدفع الفرق بس.</p></div>
+      <div class="head"><h2>باقة على قد محلك. وتبقى ملكك.</h2><p class="lead">تشتريه مرة واحدة، والبرنامج معاك على طول من غير اشتراك. ولما محلك يكبر، تدفع الفرق بس.</p></div>
       <div>
         <div class="picks"><div class="pick" role="group" aria-label="الباقات"><button type="button" aria-pressed="true"><span>الكاشير</span><b>6,000</b></button><button type="button" aria-pressed="false"><span>الكاشير والبضاعة</span><b>10,000</b></button><button type="button" aria-pressed="false"><span>المحل كله</span><b>16,000</b></button></div>
         <ul class="trio" id="trio">
@@ -448,6 +450,7 @@
             <div class="quick"><p><b>12</b> من 12 صفحة</p><div class="dots" aria-hidden="true"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i></div><ul><li><svg class="i" aria-hidden="true"><use href="#basket"/></svg>البيع بالمبلغ والوزن والباركود</li><li><svg class="i" aria-hidden="true"><use href="#products"/></svg>المخزون واللي قرّب يخلص</li><li><svg class="i" aria-hidden="true"><use href="#purchases"/></svg>حساب كل مورد واللي ليه عندك</li><li><svg class="i" aria-hidden="true"><use href="#cal"/></svg>الصلاحية قبل ما تخلص</li><li><svg class="i" aria-hidden="true"><use href="#expenses"/></svg>المصروفات والمرتبات</li><li><svg class="i" aria-hidden="true"><use href="#reports"/></svg>صافي ربحك كل يوم</li></ul></div></li>
         </ul></div>
         <div class="all"><h3>وفي كل الباقات</h3><ul><li><b><svg class="i" aria-hidden="true"><use href="#screen"/></svg>التركيب والتدريب</b><span>ونبدأ إدخال أصنافك سوا.</span></li><li><b><svg class="i" aria-hidden="true"><use href="#chat"/></svg>دعم وتحديثات</b><span>أول سنة من ضمن السعر.</span></li><li><b><svg class="i" aria-hidden="true"><use href="#cal"/></svg>14 يوم تجربة</b><span>بكل الصفحات مفتوحة.</span></li><li><b><svg class="i" aria-hidden="true"><use href="#up"/></svg>الترقية بالفرق</b><span>وبياناتك في مكانها.</span></li></ul></div>
+        <p class="after terms"><b>30% عند توقيع العقد، و70% بعد التجربة.</b> ولو ماناسبكش في التجربة، الـ30% بترجعلك كاملة.</p>
         <p class="after">كل باقة لكمبيوتر واحد، وعليه أي عدد من الكاشيرات، كل واحد بحسابه. وبعد أول سنة، تجديد الدعم اختياري، من 1,200 جنيه في السنة.</p>
         <details class="pages"><summary>مقارنة الـ12 صفحة وباقي الأسعار<svg class="i" aria-hidden="true"><use href="#down"/></svg></summary>
           <table>
@@ -508,7 +511,7 @@
           <details name="ask"><summary><svg class="i" aria-hidden="true"><use href="#users"/></svg><span>عندي كاشيرين، ينفع؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>لو بيبدّلوا على نفس الكمبيوتر، كل واحد بحسابه من غير زيادة. ولو كل واحد على كمبيوتر في نفس الوقت، نتكلم الأول وأقولك الأنسب لمحلك.</p></details>
           <details name="ask"><summary><svg class="i" aria-hidden="true"><use href="#scan"/></svg><span>هيشتغل مع قارئ الباركود والطابعة اللي عندي؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>البرنامج بيقرا الباركود وبيطبع الإيصال. ولأن الأجهزة أنواع، بنجرّب أجهزتك سوا الأول.</p></details>
           <details name="ask"><summary><svg class="i" aria-hidden="true"><use href="#invoices"/></svg><span>مربوط بالإيصال الإلكتروني للضرايب؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>لأ، لحد دلوقتي. البرنامج بيطبع إيصال للزبون، بس مابيبعتش حاجة للضرايب.</p></details>
-          <details name="ask"><summary><svg class="i" aria-hidden="true"><use href="#expenses"/></svg><span>الدفع إزاي؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>بإنستاباي. والاتفاق كله مكتوب في عقد قبل ما نبدأ.</p></details></div>
+          <details name="ask"><summary><svg class="i" aria-hidden="true"><use href="#expenses"/></svg><span>الدفع إزاي؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>بإنستاباي، على دفعتين: 30% عند توقيع العقد، و70% بعد تجربة 14 يوم. ولو ماناسبكش، قولّي قبل ما التجربة تخلص، والـ30% بترجعلك كاملة.</p></details></div>
         <div><h3>بعد ما تشتغل</h3>
           <details name="ask"><summary><svg class="i" aria-hidden="true"><use href="#lock"/></svg><span>بعد الـ14 يوم، إيه اللي يحصل؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>البيع بس هو اللي بيقف. بياناتك كلها مكانها وتقدر تشوفها، ولما تختار باقتك تكمّل عليها.</p></details>
           <details name="ask"><summary><svg class="i" aria-hidden="true"><use href="#chat"/></svg><span>لو احتجتك بعد ما أشتغل، هلاقيك؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>أيوه، على واتساب. وأول سنة دعم وتحديثات من ضمن السعر.</p></details>
@@ -524,7 +527,7 @@
       <ol>
         <li data-come><h3>تحكيلي عن محلك</h3><p>على واتساب: بتبيع إيه، وعندك أجهزة إيه.</p></li>
         <li data-come><h3>تشوف البرنامج كامل</h3><p>كل الصفحات على شغل محلك، وتختار باقتك.</p></li>
-        <li data-come><h3>تجرّبه 14 يوم في محلك</h3><p>بنركّبه سوا، وتقرر بعد ما تشوفه في شغلك.</p></li>
+        <li data-come><h3>تجرّبه 14 يوم في محلك</h3><p>بتدفع 30% ونركّبه سوا. والباقي لما تقرر تكمّل.</p></li>
       </ol>
     </div></section>
   </main>
