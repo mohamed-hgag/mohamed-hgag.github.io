@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Atara POS · برنامج كاشير ومخزون لمحل العطارة</title>
-  <meta name="description" content="برنامج واحد لمحل العطارة كله: البيع والمخزون والصلاحية والأرباح. بالعربي وسهل، وبيشتغل من غير إنترنت على ويندوز وماك.">
+  <meta name="description" content="برنامج كاشير ومخزون معمول لمحل العطارة: بيبيع بالجنيه وبالوزن، وبيشتغل من غير إنترنت على ويندوز وماك. من 6,000 جنيه مرة واحدة، وتجربة 14 يوم في محلك.">
   <meta name="theme-color" content="#fbfaf7">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:url" content="https://mohamed-hgag.github.io/atara.html">
   <meta property="og:title" content="برنامج واحد لمحل العطارة كله">
-  <meta property="og:description" content="البيع والمخزون والصلاحية والأرباح في برنامج واحد. بالعربي وسهل، وبيشتغل من غير إنترنت على ويندوز وماك.">
+  <meta property="og:description" content="بيبيع بالجنيه وبالوزن، ومن غير إنترنت. من 6,000 جنيه مرة واحدة، وتجربة 14 يوم في محلك.">
   <meta property="og:site_name" content="Atara POS">
   <meta property="og:image" content="https://mohamed-hgag.github.io/assets/images/share-atara.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -21,6 +21,7 @@
   <link rel="canonical" href="https://mohamed-hgag.github.io/atara.html">
   <link rel="icon" href="./work/atara-demo/logo.png">
   <link rel="preload" href="./assets/fonts/alexandria-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Atara POS","description":"برنامج كاشير ومخزون لمحل العطارة","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11, macOS","inLanguage":"ar","url":"https://mohamed-hgag.github.io/atara.html","author":{"@type":"Organization","name":"Hgag Studio"},"offers":{"@type":"AggregateOffer","priceCurrency":"EGP","lowPrice":"6000","highPrice":"16000","offerCount":"3"}}</script>
   <style>
     @font-face { font-family: Plex; src: url("./assets/fonts/plex-arabic-500.woff2") format("woff2"); font-weight: 400 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
     @font-face { font-family: Plex; src: url("./assets/fonts/plex-arabic-700.woff2") format("woff2"); font-weight: 600 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
@@ -179,14 +180,19 @@
     .more { margin-top: clamp(3.5rem, 7vw, 5.5rem); text-align: center; } .more > h3 + p { margin-top: 0.25rem; color: var(--soft); } .more > .cta { margin-top: 2.5rem; }
     .closed { display: grid; gap: 0.625rem; margin-top: 2rem; text-align: start; }
     .closed a { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; gap: 0 1rem; height: 100%; padding: 1.125rem 1.375rem; border-radius: 1.25rem; background: var(--quiet); text-decoration: none; transition: background 0.25s; }
-    .closed b { font-size: 1.125rem; line-height: 1.6; } .closed p { color: var(--soft); font-size: 1rem; line-height: 1.6; text-wrap: balance; } .closed .i { grid-area: 1 / 2 / 3; width: 2.5rem; height: 2.5rem; padding: 0.625rem; border-radius: 50%; background: var(--surface); color: var(--teal); }
+    .closed b { font-size: 1.125rem; line-height: 1.6; } .closed p { color: var(--soft); font-size: 1rem; line-height: 1.6; text-wrap: balance; } .closed .i { grid-area: 1 / 2 / 3; width: 2.5rem; height: 2.5rem; padding: 0.625rem; border-radius: 50%; background: var(--surface); color: #6b757d; }
 
     /* The three packages, straight on the page */
     .trio { display: grid; gap: 4rem; } .plan { display: grid; align-content: start; justify-items: center; text-align: center; }
-    .pic { position: relative; overflow: hidden; width: 100%; aspect-ratio: 5 / 3.5; border-radius: clamp(1.5rem, 3vw, 2.25rem); background: var(--glow); } .pic img { position: absolute; top: 14%; inset-inline: 9%; width: 82%; border-radius: 0.875rem; box-shadow: var(--lift); }
+    .pic { position: relative; overflow: hidden; width: 100%; aspect-ratio: 5 / 2.9; border-radius: clamp(1.5rem, 3vw, 2.25rem); background: var(--glow); } .pic img { position: absolute; top: 14%; inset-inline: 9%; width: 82%; border-radius: 0.875rem; box-shadow: var(--lift); }
     .plan h3 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.75rem; margin-top: 1.75rem; } .plan h3 small { padding: 0.125rem 0.75rem 0.25rem; border-radius: 0.625rem; background: var(--teal-soft); color: var(--teal-2); font-size: 1rem; line-height: 1.6; } .for { color: var(--soft); font-size: 1.125rem; } .once { color: var(--soft); font-size: 1rem; } .plan .btn { width: 100%; margin-top: 1.5rem; }
     .sum { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 1rem; } .sum b { font: 800 clamp(2.5rem, 4vw, 3.25rem)/1.2 Alexandria, Plex, sans-serif; } .sum span { font-size: 1.125rem; font-weight: 700; }
     .gets { width: 100%; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); text-align: start; } .gets p { font-weight: 700; } .gets ul { display: grid; gap: 0.75rem; margin-top: 0.875rem; } .gets li { display: flex; align-items: center; gap: 0.75rem; line-height: 1.5; } .gets .i { width: 1.5rem; height: 1.5rem; color: var(--teal); }
+    .quick { width: 100%; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); } .quick p { color: var(--soft); } .quick p b { color: var(--ink); font-size: 1.375rem; }
+    .dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.25rem; margin-top: 0.5rem; } .dots i { height: 0.5rem; border-radius: 0.25rem; background: #e4e1d8; } .dots .full { background: var(--teal); }
+    .quick ul { margin-top: 1rem; } .quick li { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; font-weight: 700; line-height: 1.4; text-align: start; } .quick li + li { border-top: 1px solid var(--line); } .quick .i { width: 1.5rem; height: 1.5rem; color: var(--teal); }
+    .quick .no { color: var(--soft); font-weight: 500; } .quick .no .i { width: 1.25rem; height: 1.25rem; margin-inline: 0.125rem; color: #8b949b; }
+    .pick { display: none; }
     .all { display: grid; gap: 1.5rem 2rem; margin-top: clamp(3.5rem, 6vw, 5rem); padding: clamp(1.5rem, 3.4vw, 3rem); border-radius: clamp(1.5rem, 3vw, 2.25rem); background: var(--quiet); } .all h3 { font-size: 1.375rem; } .all ul { display: grid; gap: 1.25rem 2rem; } .all li { display: flex; gap: 0.875rem; line-height: 1.55; } .all .i { width: 1.625rem; height: 1.625rem; color: var(--teal); } .all b { display: block; } .all span { color: var(--soft); font-size: 1rem; }
     .after { max-width: 44rem; margin: 1.5rem auto 0; color: var(--soft); text-align: center; text-wrap: balance; }
     .pages { margin-top: 0.75rem; } .pages summary { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: fit-content; min-height: 3rem; margin-inline: auto; padding-inline: 1.25rem; border-radius: 0.875rem; font-weight: 700; cursor: pointer; list-style: none; } .pages summary::-webkit-details-marker { display: none; } .pages summary .i { transition: transform 0.35s var(--ease); } .pages[open] summary .i { transform: rotate(180deg); }
@@ -208,9 +214,11 @@
     .quiet { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
 
 
-    .asks { display: grid; gap: clamp(0.75rem, 1.6vw, 1.25rem); }
-    .asks article { padding: clamp(1.5rem, 2.6vw, 2.25rem); border-radius: clamp(1.25rem, 2.4vw, 1.75rem); background: var(--quiet); } .asks article > .i { width: 1.875rem; height: 1.875rem; color: var(--teal); }
-    .asks h3 { margin-top: 1rem; font-size: 1.25rem; line-height: 1.55; } .asks p { margin-top: 0.375rem; color: var(--soft); text-wrap: pretty; }
+    .asks { display: grid; gap: 2.5rem 2rem; align-items: start; } .asks h3 { margin-bottom: 1rem; }
+    .asks details { border-radius: clamp(1.125rem, 2vw, 1.5rem); background: var(--quiet); } .asks details + details { margin-top: 0.625rem; }
+    .asks summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.875rem; min-height: 4.25rem; padding: 0.875rem 1.25rem; border-radius: inherit; font-size: 1.125rem; font-weight: 700; line-height: 1.55; cursor: pointer; list-style: none; transition: background 0.25s; } .asks summary::-webkit-details-marker { display: none; }
+    .asks summary .i { width: 1.625rem; height: 1.625rem; color: var(--teal); } .asks summary .i:last-child { width: 1.125rem; height: 1.125rem; color: var(--soft); transition: transform 0.35s var(--ease); } .asks [open] summary .i:last-child { transform: rotate(180deg); }
+    .asks details p { padding: 0 3.75rem 1.375rem 1.25rem; color: var(--soft); text-wrap: pretty; }
 
     /* What happens after the message */
     .start ol { display: grid; gap: 2rem; padding: 0; list-style: none; counter-reset: step; text-align: center; }
@@ -231,19 +239,29 @@
     @media (min-width: 40rem) {
       /* As large as it can be with the keys under it still in view */
       .hero .window { width: min(100%, max(44rem, (100svh - 11rem) * 1.55)); margin-inline: auto; }
-      .roles ul, .start ol { grid-template-columns: repeat(3, 1fr); gap: 2rem; } .start li { position: relative; } .start li + li::after { content: ""; position: absolute; top: 1.75rem; right: calc(-50% + 0.5rem); width: calc(100% - 3rem); border-top: 2px dashed #c9d6cf; } .closed { grid-template-columns: 1fr 1fr; } .kit, .asks, .all ul { grid-template-columns: 1fr 1fr; }
+      .roles ul, .start ol { grid-template-columns: repeat(3, 1fr); gap: 2rem; } .start li { position: relative; } .start li + li::after { content: ""; position: absolute; top: 1.75rem; right: calc(-50% + 0.5rem); width: calc(100% - 3rem); border-top: 2px dashed #c9d6cf; } .closed { grid-template-columns: 1fr 1fr; } .kit, .all ul { grid-template-columns: 1fr 1fr; }
     }
     @media (min-width: 60rem) {
       .bar .in { grid-template-columns: 1fr auto 1fr; gap: 1rem; } .foot { grid-template-columns: 1.8fr 1fr 1fr 1fr; direction: ltr; } .foot nav:nth-of-type(2) { grid-row: auto; } .foot > * { direction: rtl; } .made { grid-column: auto; } .wide, .on-wide { display: block; } .mini, .on-phone { display: none !important; }
       .steps { grid-template-columns: 1fr 1.25fr; gap: clamp(2.5rem, 5vw, 5rem); }
-      .tiles { grid-template-columns: 1fr 1fr; } .tile.long { grid-column: 1 / -1; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 4rem; } .kit { grid-template-columns: repeat(4, 1fr); } .kit li { display: block; } .kit h3 { margin-top: 0.75rem; } .asks, .trio { grid-template-columns: repeat(3, 1fr); } .trio { gap: 2.5rem; } .all ul { grid-template-columns: repeat(4, 1fr); }
+      .tiles { grid-template-columns: 1fr 1fr; } .tile.long { grid-column: 1 / -1; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 4rem; } .kit { grid-template-columns: repeat(4, 1fr); } .kit li { display: block; } .kit h3 { margin-top: 0.75rem; } .asks { grid-template-columns: 1fr 1fr; } .trio { grid-template-columns: repeat(3, 1fr); } .trio { gap: 2.5rem; } .all ul { grid-template-columns: repeat(4, 1fr); }
       .tile h3 { font-size: 1.75rem; } .long h3 { font-size: 2.125rem; } .tile p { font-size: 1.125rem; }
       .closed { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     }
     @media (max-width: 59.99rem) { .menu a:not([href="#plans"]), .bar .long { display: none; } }
-    @media (max-width: 23rem) { .bar .btn { padding-inline: 0.875rem; } .bar .btn .i { display: none; } .menu a { padding-inline: 0.625rem; } }
+    /* Phones: the bar keeps the name, the prices and one round button */
+    @media (max-width: 59.99rem) { .bar .btn { width: 2.75rem; padding: 0; } .bar .btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .bar .btn .i { width: 1.5rem; height: 1.5rem; } .bar .btn .wide-only, .bar .btn .i:not(.phone-only) { display: none; } }
+    @media (min-width: 60rem) { .bar .btn .phone-only { display: none; } }
+    @media (max-width: 63.99rem) {
+      .js .pick { position: sticky; top: 5rem; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; padding: 0.25rem; border-radius: 1.125rem; background: #eeece5; box-shadow: 0 0 0 0.375rem var(--page); }
+      .pick button { display: grid; align-content: center; min-height: 4rem; padding: 0.375rem 0.25rem; border-radius: 0.9375rem; color: var(--soft); font-size: 0.9375rem; font-weight: 700; line-height: 1.35; transition: background 0.25s, color 0.25s; } .pick b { font: 800 1.125rem/1.4 Alexandria, Plex, sans-serif; } .pick [aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 0.125rem 0.5rem rgb(18 59 56 / 0.12); } .pick span { white-space: nowrap; letter-spacing: -0.01em; }
+      .js .trio { margin-top: 1.25rem; } .js .plan:not(.shown) { display: none; } .js .plan { max-width: 30rem; width: 100%; margin-inline: auto; } .js .plan.shown { animation: show 0.35s var(--ease); }
+    }
+    @keyframes show { from { opacity: 0; } }
+    @media (max-width: 23rem) { .pick button { font-size: 0.8125rem; } }
+    @media (max-width: 23rem) { .menu a { padding-inline: 0.625rem; } }
     @media (max-width: 39.99rem) {
-      .hero .btn, .end .btn { width: 100%; } .pic { aspect-ratio: 5 / 2.7; } .pages :is(th, td), .pages thead th { font-size: 0.9375rem; }
+      .hero .btn, .end .btn { width: 100%; } .pic { aspect-ratio: 5 / 2; } .closed { grid-template-columns: 1fr 1fr; } .closed p { display: none; } .closed a { min-height: 4rem; padding: 0.625rem 1rem; gap: 0 0.5rem; } .closed b { font-size: 1rem; line-height: 1.45; } .closed .i { width: 1.125rem; height: 1.125rem; padding: 0; background: none; } .closed li:last-child { grid-column: 1 / -1; } .pages :is(th, td), .pages thead th { font-size: 0.9375rem; }
       /* On a phone the film moves closer to whatever is happening. */
       .film { aspect-ratio: 4 / 5; } .told { flex-direction: column; min-height: 8.75rem; padding-inline: 0; } .stop { bottom: 0; } .lights { height: 2.125rem; padding-inline: 0.75rem; } .lights i { width: 0.625rem; height: 0.625rem; } .power .lights { display: none; }
       .split { aspect-ratio: 4 / 5; } .split img { width: 252%; max-width: none; height: auto; inset: -9.5% auto auto 0; } .split .night { clip-path: inset(0 calc(100% - var(--at) / 2.52) 0 0); }
@@ -254,7 +272,7 @@
     }
     @media (hover: hover) {
       .btn:hover { background: var(--teal-2); } .btn.calm:hover { background: #e1ddd1; } .btn.sun:hover { background: linear-gradient(#ffdb75, #ffc02e); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 0.875rem 2rem -0.25rem rgb(255 182 20 / 0.7); } .btn:hover { transform: translateY(-2px); } .btn:active { transform: scale(0.97); } .btn:hover .i { transform: rotate(-8deg) scale(1.12); } .btn.plain:hover { background: #fff; } .btn.dim:hover { background: rgb(255 255 255 / 0.2); } .btn.plain:hover .i, .quiet:hover .i { transform: translateX(-0.25rem); } .foot a:hover, .foot .brand:hover { color: #fff; }
-      .steps button:hover { background: var(--quiet); } .menu a:hover { color: var(--ink); } .in-plan a:hover { text-decoration: underline; text-underline-offset: 0.3rem; } .menu a:active { transform: scale(0.96); } .brand:hover img { transform: rotate(-6deg) scale(1.08); } .closed a:hover { background: var(--teal-soft); } .pages summary:hover { background: var(--quiet); } .stop:hover { background: var(--quiet); } .tabs button:not([aria-pressed="true"]):hover { background: #e6e3da; }
+      .steps button:hover { background: var(--quiet); } .menu a:hover { color: var(--ink); } .in-plan a:hover { text-decoration: underline; text-underline-offset: 0.3rem; } .menu a:active { transform: scale(0.96); } .brand:hover img { transform: rotate(-6deg) scale(1.08); } .closed a:hover { background: var(--teal-soft); } .pages summary:hover { background: var(--quiet); } .asks summary:hover { background: #e9e6dd; } .stop:hover { background: var(--quiet); } .tabs button:not([aria-pressed="true"]):hover { background: #e6e3da; }
     }
     @media (prefers-reduced-motion: no-preference) {
       h1 span, .hero .lead, .hero .cta, .runs { animation: rise 0.7s var(--ease) backwards; } h1 span + span { animation-delay: 0.08s; } .hero .lead { animation-delay: 0.16s; } .hero .cta { animation-delay: 0.24s; } .runs { animation-delay: 0.32s; }
@@ -269,6 +287,7 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z"/></symbol>
     <symbol id="ok" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.800 13.500L3 21l4.600-1.200A9 9 0 1 0 12 3Z"/><path fill="currentColor" stroke="none" d="M9.300 7.600c-.300-.500-.900-.600-1.300-.200-.900.800-1.100 1.900-.700 3a9.300 9.300 0 0 0 5.600 5.700c1.200.400 2.400.200 3.200-.800.300-.400.300-1-.200-1.300l-1.600-1c-.400-.200-.800-.200-1.100.100l-.600.600a6.400 6.400 0 0 1-2.500-2.500l.600-.600c.300-.300.300-.700.100-1.100Z"/></symbol>
     <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.500a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
@@ -304,7 +323,7 @@
   <header class="bar"><div class="in">
     <a class="brand" href="#top"><img src="./work/atara-demo/logo.png" width="40" height="40" alt="">Atara POS</a>
     <nav class="menu" aria-label="أقسام الصفحة"><i aria-hidden="true"></i><a href="#how">البيع</a><a href="#shop">متابعة المحل</a><a href="#demo">التجربة</a><a href="#plans">الأسعار</a><a href="#needs">الأجهزة</a><a href="#story">القصة</a><a href="#faq">الأسئلة</a></nav>
-    <a class="btn sun" data-chat href="https://wa.me/201064622815"><svg class="i" aria-hidden="true"><use href="#chat"/></svg><span><span class="long">نتكلم </span>واتساب</span></a>
+    <a class="btn sun" data-chat href="https://wa.me/201064622815"><svg class="i" aria-hidden="true"><use href="#chat"/></svg><svg class="i phone-only" aria-hidden="true"><use href="#wa"/></svg><span><span class="long">نتكلم </span>واتساب</span></a>
   </div></header>
 
   <main id="top">
@@ -323,12 +342,12 @@
 
     <section class="why"><div class="in">
       <div class="head"><h2>محل العطارة مش سوبر ماركت</h2>
-      <p class="lead">هناك الزبون بياخد علبة عليها باركود ويمشي. عندك بيطلب بالجنيه وبالوزن، ووراه ناس مستنية. والبرنامج اللي مش فاهم ده بيعطّلك بدل ما يساعدك.</p></div>
+      <p class="lead">هناك الزبون بياخد علبة عليها باركود ويمشي. عندك بيطلب حاجات كتير، شوية بالجنيه وشوية بالوزن، فواحد ينادي وواحد يحسب، والناس مستنية.</p></div>
       <ul data-come><li>«هات بعشرين جنيه كمون»</li><li>«تُمن فلفل أسود»</li><li>«ونص كيلو رز»</li></ul>
     </div></section>
 
     <section id="how"><div class="in">
-      <div class="head"><h2>البيعة كلها في 3 خطوات</h2><p class="lead">كل خطوة ليها زرار على الكيبورد، ومكتوب قدام الكاشير على الشاشة.</p></div>
+      <div class="head"><h2>البيعة كلها في 3 خطوات</h2><p class="lead">كل خطوة ليها زرار على الكيبورد. والبيعة اللي فوق، 3 أصناف والدفع والباقي، خلصت في 12 ضغطة.</p></div>
       <div class="steps">
         <ol id="steps">
           <li><button type="button" aria-pressed="true"><i>1</i><b>رقم الصنف</b><span><span>كل صنف له رقم. يكتب 5 يطلع الفلفل الأسود. والأكثر مبيعًا قدامه على طول، فمش محتاج يدوّر في قايمة طويلة.</span></span></button></li>
@@ -350,7 +369,7 @@
           <div><h3>كسبت كام النهارده؟</h3><p>المبيعات حاجة والمكسب حاجة. هنا بتشوف الاتنين: بعت بكام، وصافي ربحك بعد تكلفة البضاعة والمصروفات.</p><p class="in-plan"><a href="#plans">في باقة المحل كله</a></p></div>
           <div class="sums"><div class="shot"><img src="./assets/images/atara/sales.webp" width="800" height="640" loading="lazy" alt="مبيعات النهارده، ومقارنتها بنفس الوقت امبارح"></div><div class="shot"><img src="./assets/images/atara/profit.webp" width="800" height="640" loading="lazy" alt="صافي الربح بعد التكلفة والمصروفات"></div><div class="shot"><img src="./assets/images/atara/chart.webp" width="1600" height="1269" loading="lazy" alt="رسم المبيعات في آخر 14 يوم"></div></div>
         </article>
-        <article class="tile" data-come><div><h3>إيه اللي قرّب يخلص؟</h3><p>لكل صنف حد أدنى، وأول ما يقرّب منه يظهرلك قبل ما يخلص.</p><p class="in-plan"><a href="#plans">في كل الباقات</a></p></div><div class="shot"><img src="./assets/images/atara/low.webp" width="950" height="736" loading="lazy" alt="قايمة قرّب يخلص: الصنف، والحد الأدنى، والباقي منه"></div></article>
+        <article class="tile" data-come><div><h3>إيه اللي قرّب يخلص؟</h3><p>لكل صنف حد أدنى، وأول ما يقرّب منه يظهرلك، قبل ما زبون يسأل عليه ويمشي.</p><p class="in-plan"><a href="#plans">في كل الباقات</a></p></div><div class="shot"><img src="./assets/images/atara/low.webp" width="950" height="736" loading="lazy" alt="قايمة قرّب يخلص: الصنف، والحد الأدنى، والباقي منه"></div></article>
         <article class="tile" data-come><div><h3>إيه اللي صلاحيته قربت؟</h3><p>البضاعة بتترتب بتاريخ انتهائها، فتلحق تبيعها قبل ما تبقى خسارة عليك.</p><p class="in-plan"><a href="#plans">من باقة الكاشير والبضاعة</a></p></div><div class="shot"><img src="./assets/images/atara/expiry.webp" width="914" height="728" loading="lazy" alt="متابعة الصلاحية: كل صنف وتاريخ انتهائه وفاضل عليه كام يوم"></div></article>
         <article class="tile long" data-come>
           <div><h3>وضع ليلي يريّح عين الكاشير</h3><p>الشاشة قدامه طول اليوم. بضغطة واحدة ألوانها تغمق وتهدى، وكل حاجة تفضل في مكانها زي ما هو متعود.</p></div>
@@ -379,7 +398,7 @@
 
     <section id="demo"><div class="in">
       <div class="head"><h2>البرنامج قدامك، تقدر تجرّبه</h2>
-      <p class="lead on-wide">ده البرنامج نفسه على محل خيالي. فيه 3 صفحات مفتوحة، واللي تعمله هنا للتجربة بس.</p>
+      <p class="lead on-wide">ده البرنامج نفسه على محل خيالي. فيه 3&nbsp;صفحات مفتوحة، واللي تعمله هنا للتجربة بس.</p>
       <p class="lead on-phone">دي نسخة خفيفة على قد الموبايل، بنفس حسابات البرنامج. والبرنامج نفسه تقدر تجربه لو فتحت الصفحة من كمبيوتر.</p></div>
       <div>
         <div class="wide">
@@ -391,30 +410,31 @@
       </div>
       <div class="more" id="more">
         <h3>و9 صفحات كمان جوه البرنامج</h3>
-        <p>مقفولة هنا، وتقدر تشوف أي صفحة فيهم معايا على واتساب.</p>
+        <p style="text-wrap: balance">مقفولة هنا، وتقدر تشوف أي صفحة فيهم معايا على واتساب.</p>
         <ul class="closed" id="closed"></ul>
-        <p class="cta"><a class="btn sun" data-chat href="https://wa.me/201064622815"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>نتكلم واتساب</a></p>
+        <p class="cta"><a class="btn calm" data-chat href="https://wa.me/201064622815"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>نتكلم واتساب</a></p>
       </div>
     </div></section>
 
     <section id="plans"><div class="in">
       <div class="head"><h2>باقة على قد محلك. وتبقى ملكك.</h2><p class="lead">تدفع مرة واحدة، والبرنامج معاك على طول من غير اشتراك. ولما محلك يكبر، تدفع الفرق بس.</p></div>
       <div>
-        <ul class="trio">
+        <div class="picks"><div class="pick" role="group" aria-label="الباقات"><button type="button" aria-pressed="true"><span>الكاشير</span><b>6,000</b></button><button type="button" aria-pressed="false"><span>الكاشير والبضاعة</span><b>10,000</b></button><button type="button" aria-pressed="false"><span>المحل كله</span><b>16,000</b></button></div>
+        <ul class="trio" id="trio">
           <li class="plan"><div class="pic"><img src="./assets/images/atara/pad.webp" width="1200" height="942" loading="lazy" alt="البيع بالمبلغ أو بالوزن"></div>
             <h3>الكاشير</h3><p class="for">عايز تبيع بسرعة</p><p class="sum"><b>6,000</b><span>جنيه</span></p><p class="once">مرة واحدة</p>
             <a class="btn calm" data-ask="السلام عليكم محمد، شفت باقات Atara POS وعايز أبدأ التجربة على باقة «الكاشير»." href="https://wa.me/201064622815" aria-label="أجرّبه 14 يوم في محلي على باقة الكاشير">أجرّبه 14 يوم في محلي</a>
-            <div class="gets"><p>6 صفحات فيها:</p><ul><li><svg class="i" aria-hidden="true"><use href="#basket"/></svg>البيع بالمبلغ وبالوزن وبالباركود</li><li><svg class="i" aria-hidden="true"><use href="#products"/></svg>الأصناف والأسعار والكميات</li><li><svg class="i" aria-hidden="true"><use href="#invoices"/></svg>الفواتير والمرتجعات</li><li><svg class="i" aria-hidden="true"><use href="#users"/></svg>حساب لكل كاشير بصلاحياته</li></ul></div></li>
+            <div class="quick"><p><b>6</b> من 12 صفحة</p><div class="dots" aria-hidden="true"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><ul><li><svg class="i" aria-hidden="true"><use href="#basket"/></svg>البيع بالمبلغ والوزن والباركود</li><li><svg class="i" aria-hidden="true"><use href="#products"/></svg>المخزون واللي قرّب يخلص</li><li class="no"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><span class="sr">مش في الباقة دي: </span>حساب كل مورد واللي ليه عندك</li><li class="no"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><span class="sr">مش في الباقة دي: </span>الصلاحية قبل ما تخلص</li><li class="no"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><span class="sr">مش في الباقة دي: </span>المصروفات والمرتبات</li><li class="no"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><span class="sr">مش في الباقة دي: </span>صافي ربحك كل يوم</li></ul></div></li>
           <li class="plan"><div class="pic"><img src="./assets/images/atara/expiry.webp" width="914" height="728" loading="lazy" alt="الأصناف اللي صلاحيتها قربت"></div>
             <h3>الكاشير والبضاعة</h3><p class="for">عايز تتابع بضاعتك</p><p class="sum"><b>10,000</b><span>جنيه</span></p><p class="once">مرة واحدة</p>
             <a class="btn calm" data-ask="السلام عليكم محمد، شفت باقات Atara POS وعايز أبدأ التجربة على باقة «الكاشير والبضاعة»." href="https://wa.me/201064622815" aria-label="أجرّبه 14 يوم في محلي على باقة الكاشير والبضاعة">أجرّبه 14 يوم في محلي</a>
-            <div class="gets"><p>كل اللي في الكاشير، وعليه:</p><ul><li><svg class="i" aria-hidden="true"><use href="#purchases"/></svg>فواتير الشراء من الموردين</li><li><svg class="i" aria-hidden="true"><use href="#invoices"/></svg>حساب كل مورد واللي ليه عندك</li><li><svg class="i" aria-hidden="true"><use href="#products"/></svg>تكلفة كل صنف بعد كل شروة</li><li><svg class="i" aria-hidden="true"><use href="#cal"/></svg>الصلاحية قبل ما تخلص</li></ul></div></li>
+            <div class="quick"><p><b>8</b> من 12 صفحة</p><div class="dots" aria-hidden="true"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i></i><i></i><i></i><i></i></div><ul><li><svg class="i" aria-hidden="true"><use href="#basket"/></svg>البيع بالمبلغ والوزن والباركود</li><li><svg class="i" aria-hidden="true"><use href="#products"/></svg>المخزون واللي قرّب يخلص</li><li><svg class="i" aria-hidden="true"><use href="#purchases"/></svg>حساب كل مورد واللي ليه عندك</li><li><svg class="i" aria-hidden="true"><use href="#cal"/></svg>الصلاحية قبل ما تخلص</li><li class="no"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><span class="sr">مش في الباقة دي: </span>المصروفات والمرتبات</li><li class="no"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><span class="sr">مش في الباقة دي: </span>صافي ربحك كل يوم</li></ul></div></li>
           <li class="plan"><div class="pic"><img src="./assets/images/atara/chart.webp" width="1600" height="1269" loading="lazy" alt="المبيعات في آخر 14 يوم"></div>
             <h3>المحل كله<small>ترشيح محمد</small></h3><p class="for">عايز تعرف مكسبك</p><p class="sum"><b>16,000</b><span>جنيه</span></p><p class="once">مرة واحدة</p>
             <a class="btn sun" data-ask="السلام عليكم محمد، شفت باقات Atara POS وعايز أبدأ التجربة على باقة «المحل كله»." href="https://wa.me/201064622815" aria-label="أجرّبه 14 يوم في محلي على باقة المحل كله">أجرّبه 14 يوم في محلي</a>
-            <div class="gets"><p>كل اللي في الكاشير والبضاعة، وعليه:</p><ul><li><svg class="i" aria-hidden="true"><use href="#dashboard"/></svg>لوحة التحكم: يومك في شاشة واحدة</li><li><svg class="i" aria-hidden="true"><use href="#reports"/></svg>التقارير وصافي الربح</li><li><svg class="i" aria-hidden="true"><use href="#expenses"/></svg>المصروفات والمرتبات</li><li><svg class="i" aria-hidden="true"><use href="#audit"/></svg>سجل النشاط: مين عمل إيه</li></ul></div></li>
-        </ul>
-        <div class="all"><h3>وفي كل الباقات</h3><ul><li><svg class="i" aria-hidden="true"><use href="#screen"/></svg><div><b>التركيب والتدريب</b><span>وبنجرّب أجهزتك سوا.</span></div></li><li><svg class="i" aria-hidden="true"><use href="#chat"/></svg><div><b>أول سنة دعم وتحديثات</b><span>من ضمن السعر.</span></div></li><li><svg class="i" aria-hidden="true"><use href="#cal"/></svg><div><b>14 يوم تجربة</b><span>بكل الصفحات مفتوحة.</span></div></li><li><svg class="i" aria-hidden="true"><use href="#up"/></svg><div><b>الترقية بالفرق</b><span>وبياناتك في مكانها.</span></div></li></ul></div>
+            <div class="quick"><p><b>12</b> من 12 صفحة</p><div class="dots" aria-hidden="true"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i></div><ul><li><svg class="i" aria-hidden="true"><use href="#basket"/></svg>البيع بالمبلغ والوزن والباركود</li><li><svg class="i" aria-hidden="true"><use href="#products"/></svg>المخزون واللي قرّب يخلص</li><li><svg class="i" aria-hidden="true"><use href="#purchases"/></svg>حساب كل مورد واللي ليه عندك</li><li><svg class="i" aria-hidden="true"><use href="#cal"/></svg>الصلاحية قبل ما تخلص</li><li><svg class="i" aria-hidden="true"><use href="#expenses"/></svg>المصروفات والمرتبات</li><li><svg class="i" aria-hidden="true"><use href="#reports"/></svg>صافي ربحك كل يوم</li></ul></div></li>
+        </ul></div>
+        <div class="all"><h3>وفي كل الباقات</h3><ul><li><svg class="i" aria-hidden="true"><use href="#screen"/></svg><div><b>التركيب والتدريب</b><span>ونبدأ إدخال أصنافك سوا.</span></div></li><li><svg class="i" aria-hidden="true"><use href="#chat"/></svg><div><b>أول سنة دعم وتحديثات</b><span>من ضمن السعر.</span></div></li><li><svg class="i" aria-hidden="true"><use href="#cal"/></svg><div><b>14 يوم تجربة</b><span>بكل الصفحات مفتوحة.</span></div></li><li><svg class="i" aria-hidden="true"><use href="#up"/></svg><div><b>الترقية بالفرق</b><span>وبياناتك في مكانها.</span></div></li></ul></div>
         <p class="after">كل باقة لكمبيوتر واحد، وعليه أي عدد من الكاشيرات، كل واحد بحسابه.</p>
         <details class="pages"><summary>مقارنة الـ12 صفحة وباقي الأسعار<svg class="i" aria-hidden="true"><use href="#down"/></svg></summary>
           <table>
@@ -436,7 +456,7 @@
               <tr><th scope="row">الدعم بعد أول سنة، اختياري</th><td><b>1,200</b><small>في السنة</small></td><td><b>2,000</b><small>في السنة</small></td><td><b>3,200</b><small>في السنة</small></td></tr>
             </tbody>
           </table>
-          <p class="after">الأسعار بالجنيه. الكمبيوتر التاني بنجهّزه بالطلب ونجرّبه في محلك، ومتدفعش تمنه غير لما يشتغل قدامك. ولو مجددتش الدعم، البرنامج بيفضل شغال عادي.</p>
+          <p class="after">الأسعار بالجنيه. الكمبيوتر التاني بنجهّزه بالطلب ونجرّبه في محلك، وماتدفعش تمنه غير لما يشتغل قدامك. ولو ماجددتش الدعم، البرنامج بيفضل شغال عادي.</p>
         </details>
       </div>
     </div></section>
@@ -446,7 +466,7 @@
       <div>
         <ul class="systems" data-come><li><svg class="i logo" aria-hidden="true"><use href="#windows"/></svg><h3>ويندوز</h3><p>ويندوز 10 أو 11</p></li><li><svg class="i logo" aria-hidden="true"><use href="#apple"/></svg><h3>ماك</h3><p>معالج M1 أو أحدث</p></li></ul>
         <ul class="kit" data-come>
-          <li><svg class="i" aria-hidden="true"><use href="#offline"/></svg><h3>من غير إنترنت</h3><p>بيانات المحل على جهازك، ومبتطلعش بره.</p></li>
+          <li><svg class="i" aria-hidden="true"><use href="#offline"/></svg><h3>من غير إنترنت</h3><p>بيانات المحل على جهازك، ومابتطلعش بره.</p></li>
           <li><svg class="i" aria-hidden="true"><use href="#save"/></svg><h3>نسخة احتياطية كل يوم</h3><p>لوحدها. وتقدر تاخد نسخة على فلاشة.</p></li>
           <li><svg class="i" aria-hidden="true"><use href="#scan"/></svg><h3>قارئ باركود</h3><p>اختياري، للحاجات المغلفة زي الزيت والسمنة.</p></li>
           <li><svg class="i" aria-hidden="true"><use href="#print"/></svg><h3>طابعة إيصالات</h3><p>اختيارية، والبيع بيكمل عادي من غيرها.</p></li>
@@ -455,24 +475,30 @@
     </div></section>
 
     <section class="story" id="story"><div class="in"><div class="me"><img src="./assets/images/mohamed.webp" width="1000" height="1000" loading="lazy" alt="Mohamed Hgag"></div>
-      <h2>الكاشير ميلمسش الماوس أبدًا</h2>
+      <h2>الكاشير مايلمسش الماوس أبدًا</h2>
       <div class="said">
         <p>ده كان الهدف اللي قدامي وأنا ببني البرنامج. لأن اللي واقف على الكاشير قدامه زحمة طول اليوم، وكل حركة زيادة منه بيدفع تمنها زبون مستني.</p>
-        <p>من هنا كل قرار بقى سهل: أي حاجة بتأخر البيعة تتشال، وأي حاجة بتسرّعها تيجي قدام. <strong>مكنتش عايزه معقد، كنت عايزه عملي وسهل وبسيط.</strong></p>
+        <p>من هنا كل قرار بقى سهل: أي حاجة بتأخر البيعة تتشال، وأي حاجة بتسرّعها تيجي قدام. <strong>ماكنتش عايزه معقد، كنت عايزه عملي وسهل وبسيط.</strong></p>
       </div>
-      <p class="by"><b>Mohamed Hgag</b>Product Builder في Hgag Studio</p>
+      <p class="by"><b>Mohamed Hgag</b>مؤسس Hgag Studio. صمّم البرنامج وبناه بنفسه.</p>
       <p class="on"><a class="btn plain" href="./work/atara-pos.html" target="_blank" rel="noopener">إزاي اتبنى Atara POS<svg class="i" aria-hidden="true"><use href="#go"/></svg></a><a class="quiet" href="./index.html#work" target="_blank" rel="noopener">وباقي مشاريعي من هنا<svg class="i" aria-hidden="true"><use href="#go"/></svg></a></p>
     </div></section>
 
     <section class="faq" id="faq"><div class="in">
       <div class="head"><h2>أسئلة أصحاب المحلات</h2></div>
-      <div class="asks" data-come>
-        <article><svg class="i" aria-hidden="true"><use href="#chat"/></svg><h3>لو احتجتك بعد ما أشتغل، هلاقيك؟</h3><p>أيوه، على واتساب. وأول سنة الدعم والتحديثات مجانًا.</p></article>
-        <article><svg class="i" aria-hidden="true"><use href="#screen"/></svg><h3>الكاشير هيتعلمه بسرعة؟</h3><p>بيكتب رقم الصنف والمبلغ، والبرنامج يحسب الباقي. وكل زرار مكتوب قدامه على الشاشة.</p></article>
-        <article><svg class="i" aria-hidden="true"><use href="#scan"/></svg><h3>هيشتغل مع قارئ الباركود والطابعة اللي عندي؟</h3><p>البرنامج بيقرا الباركود وبيطبع الإيصال. ولأن الأجهزة أنواع، بنجرب أجهزتك سوا الأول.</p></article>
-        <article><svg class="i" aria-hidden="true"><use href="#save"/></svg><h3>ولو الجهاز نفسه عطل؟</h3><p>فيه نسخة احتياطية كل يوم. واللي محفوظ على الفلاشة بيرجع كله على جهاز تاني.</p></article>
-        <article><svg class="i" aria-hidden="true"><use href="#eye"/></svg><h3>الكاشير هيشوف أرباح المحل؟</h3><p>لأ، إلا لو إنت سمحتله. لكل واحد حساب بصلاحياته، والمدير بيغيرها في أي وقت.</p></article>
-        <article><svg class="i" aria-hidden="true"><use href="#box"/></svg><h3>لو رقم في المخزون مش مظبوط؟</h3><p>كل حركة على المخزون متسجلة ومبتتمسحش، فتقدر تعرف حصل إيه وإمتى.</p></article>
+      <div class="asks">
+        <div><h3>قبل ما تبدأ</h3>
+          <details open><summary><svg class="i" aria-hidden="true"><use href="#products"/></svg><span>مين هيدخّل الأصناف؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>إنت أو حد من عندك، وبنبدأها سوا وقت التركيب.</p></details>
+          <details><summary><svg class="i" aria-hidden="true"><use href="#screen"/></svg><span>الكاشير هيتعلمه بسرعة؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>بيكتب رقم الصنف والمبلغ، والبرنامج يحسب الباقي. وكل زرار مكتوب قدامه على الشاشة.</p></details>
+          <details><summary><svg class="i" aria-hidden="true"><use href="#users"/></svg><span>عندي كاشيرين، ينفع؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>لو بيبدّلوا على نفس الكمبيوتر، كل واحد بحسابه من غير زيادة. ولو كل واحد على كمبيوتر في نفس الوقت، نتكلم الأول وأقولك الأنسب لمحلك.</p></details>
+          <details><summary><svg class="i" aria-hidden="true"><use href="#scan"/></svg><span>هيشتغل مع قارئ الباركود والطابعة اللي عندي؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>البرنامج بيقرا الباركود وبيطبع الإيصال. ولأن الأجهزة أنواع، بنجرّب أجهزتك سوا الأول.</p></details>
+          <details><summary><svg class="i" aria-hidden="true"><use href="#invoices"/></svg><span>مربوط بالإيصال الإلكتروني للضرايب؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>لأ، لحد دلوقتي. البرنامج بيطبع إيصال للزبون، بس مابيبعتش حاجة للضرايب.</p></details></div>
+        <div><h3>بعد ما تشتغل</h3>
+          <details open><summary><svg class="i" aria-hidden="true"><use href="#chat"/></svg><span>لو احتجتك بعد ما أشتغل، هلاقيك؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>أيوه، على واتساب. وأول سنة دعم وتحديثات من ضمن السعر.</p></details>
+          <details><summary><svg class="i" aria-hidden="true"><use href="#cal"/></svg><span>بعد أول سنة، لازم أدفع؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>لأ. البرنامج بيفضل شغال بكل صفحات باقتك، وتجديد الدعم براحتك.</p></details>
+          <details><summary><svg class="i" aria-hidden="true"><use href="#up"/></svg><span>لو محلي كبر على الباقة؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>تدفع الفرق بس، والصفحات الجديدة تتفتح على نفس بياناتك.</p></details>
+          <details><summary><svg class="i" aria-hidden="true"><use href="#save"/></svg><span>ولو الجهاز نفسه عطل؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>فيه نسخة احتياطية كل يوم. واللي محفوظ على الفلاشة بيرجع كله على جهاز تاني، والبرنامج بيتنقل معاه من غير فلوس.</p></details>
+          <details><summary><svg class="i" aria-hidden="true"><use href="#box"/></svg><span>لو رقم في المخزون مش مظبوط؟</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>كل حركة على المخزون متسجلة ومابتتمسحش، فتقدر تعرف حصل إيه وإمتى.</p></details></div>
       </div>
     </div></section>
 
@@ -604,6 +630,10 @@
       new ResizeObserver(mark).observe(menu)
     }
     new IntersectionObserver(([entry]) => $('.bar .btn').classList.toggle('rest', entry.isIntersecting), { rootMargin: '-15% 0px -15% 0px' }).observe($('#plans'))
+    document.documentElement.classList.add('js')
+    const picks = $$('.pick button'), plans = $$('#trio .plan')
+    const pick = (n) => { picks.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); plans.forEach((p, i) => p.classList.toggle('shown', i === n)) }
+    picks.forEach((b, n) => b.addEventListener('click', () => { pick(n); if ($('#trio').getBoundingClientRect().top < 0) $('#trio').scrollIntoView({ block: 'start' }) })); pick(0)
     for (const a of $$('[data-ask]')) { a.href = chat(a.dataset.ask); a.target = '_blank'; a.rel = 'noopener' }
 
     // Closed pages
