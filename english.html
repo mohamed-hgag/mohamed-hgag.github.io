@@ -61,11 +61,13 @@
     h2 { font-size: clamp(1.8125rem, 4.4vw, 2.875rem); font-weight: 900; line-height: 1.55; }
     h3 { font-size: 1.375rem; font-weight: 800; line-height: 1.6; }
     .sub { margin-top: 0.75rem; max-width: 38rem; color: var(--soft); font-size: 1.1875rem; text-wrap: pretty; }
-    /* A short title over equal cards stands in the middle. Where the section is read (stages, reviews), it starts from the right edge, like what is under it. */
+    /* On a large screen every section title stands in the middle. On a phone they all start from the right, where the reading starts. */
     section > .in > :is(h2, .sub, .not, .small, .group, .group + p) { margin-inline: auto; text-align: center; }
     section > .in > .not { justify-content: center; }
-    .read > .in > :is(h2, .sub, .not, .small, .group, .group + p) { margin-inline: 0; text-align: start; }
-    .read > .in > .not { justify-content: flex-start; }
+    @media (width < 48rem) {
+      section > .in > :is(h2, .sub, .not, .small, .group, .group + p) { margin-inline: 0; text-align: start; }
+      section > .in > .not { justify-content: flex-start; }
+    }
     /* The key word is marked, the way his lesson slides mark the words that matter. */
     mark { background: linear-gradient(var(--lime-mid), var(--lime-mid)) right 82% / 100% 36% no-repeat; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
@@ -708,7 +710,7 @@
       </div>
     </div></section>
 
-    <section id="stages" class="white read"><div class="in">
+    <section id="stages" class="white"><div class="in">
       <h2>هتقدر <mark>تقول إيه</mark> بعد الكورس؟</h2>
       <p class="sub">الكورس 7 مراحل، وكل مرحلة ليها هدف. قدام كل هدف مثال لجملة هتقولها بنفسك.</p>
       <ol class="road">
@@ -759,7 +761,7 @@
       </div>
     </div></section>
 
-    <section id="reviews" class="white read"><div class="in">
+    <section id="reviews" class="white"><div class="in">
       <h2><mark>طلابي</mark> بيقولوا إيه؟</h2>
       <!-- To add a student, copy one card. The faces are drawn by design/avatars.py. -->
       <h3 class="group">طلاب الإنجليزي في كورس ECC</h3>
