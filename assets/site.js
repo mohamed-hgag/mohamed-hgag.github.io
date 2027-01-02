@@ -12,18 +12,28 @@ function reveal() {
 }
 
 // On the home page the hero photo shrinks with the scroll and lands in the navigation, and the name fades as it
-// reaches the bar.
+// reaches the bar. On a touch screen the page moves ahead of any script, so a photo that follows the scroll shakes:
+// there it simply leaves with the page, and the small one fades in where the home icon was.
 const holder = document.querySelector('.hero-photo')
 const photo = holder?.querySelector('img')
 const title = document.querySelector('.hero-title')
 const slot = document.querySelector('.nav-swap')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
+const touch = matchMedia('(width < 48rem), (hover: none) and (pointer: coarse)')
 const clamp = (value) => Math.min(1, Math.max(0, value))
 function movePhoto() {
   if (!holder) return
   const from = holder.getBoundingClientRect()
   const to = slot.lastElementChild.getBoundingClientRect()
   const icon = slot.firstElementChild
+  const edge = title.getBoundingClientRect()
+  const bar = slot.parentElement.getBoundingClientRect()
+  if (touch.matches) {
+    slot.classList.toggle('landed', from.bottom <= bar.bottom)
+    photo.style.visibility = photo.style.transform = icon.style.opacity = ''
+    title.style.opacity = calm.matches ? '' : clamp((edge.bottom - bar.bottom) / edge.height)
+    return
+  }
   // The page itself carries the photo up; 1 is the moment it is level with the slot.
   const done = clamp(scrollY / (from.top + from.height / 2 + scrollY - to.top - to.height / 2))
   const landed = done === 1
@@ -36,8 +46,7 @@ function movePhoto() {
   const shift = done * (to.left + to.width / 2 - from.left - from.width / 2)
   photo.style.transform = `translateX(${shift}px) scale(${1 - done * (1 - to.width / from.width)})`
   icon.style.opacity = landed ? '' : 1 - clamp((done - 0.5) * 2)
-  const edge = title.getBoundingClientRect()
-  title.style.opacity = clamp((edge.bottom - slot.parentElement.getBoundingClientRect().bottom) / edge.height)
+  title.style.opacity = clamp((edge.bottom - bar.bottom) / edge.height)
 }
 
 // The gray pill in the navigation follows the pointer or the keyboard, and rests on the current page.
