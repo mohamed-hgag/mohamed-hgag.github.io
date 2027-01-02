@@ -61,9 +61,11 @@
     h2 { font-size: clamp(1.8125rem, 4.4vw, 2.875rem); font-weight: 900; line-height: 1.55; }
     h3 { font-size: 1.375rem; font-weight: 800; line-height: 1.6; }
     .sub { margin-top: 0.75rem; max-width: 38rem; color: var(--soft); font-size: 1.1875rem; text-wrap: pretty; }
-    /* A section opens in the middle: its title, its line, and the small note that closes it. */
+    /* A short title over equal cards stands in the middle. Where the section is read (stages, reviews), it starts from the right edge, like what is under it. */
     section > .in > :is(h2, .sub, .not, .small, .group, .group + p) { margin-inline: auto; text-align: center; }
     section > .in > .not { justify-content: center; }
+    .read > .in > :is(h2, .sub, .not, .small, .group, .group + p) { margin-inline: 0; text-align: start; }
+    .read > .in > .not { justify-content: flex-start; }
     /* The key word is marked, the way his lesson slides mark the words that matter. */
     mark { background: linear-gradient(var(--lime-mid), var(--lime-mid)) right 82% / 100% 36% no-repeat; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
@@ -95,7 +97,7 @@
     .hero .btn { margin-top: 1.75rem; }
     .facts { display: flex; gap: 0.625rem; margin-top: 2rem; }
     .facts li { display: flex; align-items: center; gap: 0.625rem; font-weight: 700; }
-    .facts .i, .you .i, .faq-ask .i { box-sizing: content-box; padding: 0.625rem; border-radius: var(--round-icon); background: var(--tint); }
+    .facts .i, .you .i { box-sizing: content-box; padding: 0.625rem; border-radius: var(--round-icon); background: var(--tint); }
     .try { position: relative; }
     .try::before { content: ""; position: absolute; inset: 0; border-radius: var(--round); background: var(--lime); transform: rotate(-4deg); }
     .try-in { position: relative; padding: 1.625rem; border-radius: var(--round); background: var(--navy); color: #fff; }
@@ -304,10 +306,11 @@
     .group + p { color: var(--soft); }
 
     .faq-in { display: grid; gap: 2rem; }
-    .faq-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem; margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--round); background: var(--lime-soft); text-decoration: none; transition: background 0.3s; }
-    .faq-ask .i { background: var(--lime); }
-    .faq-ask b { display: block; font-size: 1.125rem; line-height: 1.5; }
-    .faq-ask span span { color: #4b5a3a; }
+    /* The whole card opens WhatsApp, and the button inside it says so at first sight. */
+    .faq-ask { display: grid; gap: 1rem; margin-top: 1.5rem; padding: 1.5rem; border-radius: var(--round); background: var(--lime-soft); text-align: center; text-decoration: none; }
+    .faq-ask b { font: 800 1.25rem/1.5 var(--display); }
+    .faq-ask .btn { padding-inline: 1rem; font-size: 1.125rem; }
+    .faq-ask .go { width: 1.25rem; height: 1.25rem; }
     .faq { display: grid; gap: 0.625rem; }
     details { border-radius: var(--round); background: var(--card); interpolate-size: allow-keywords; transition: background 0.3s; }
     summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; padding: 0.875rem 1.375rem; font: 800 1.125rem/1.6 var(--display); cursor: pointer; list-style: none; border-radius: inherit; }
@@ -439,8 +442,8 @@
       /* A second sentence starts its own line, and no line is left with one word. */
       .part { display: block; text-wrap: balance; }
       .step-text p, .packs .who, details p { text-wrap: balance; }
-      .faq-head h2, .home h3, .packs li, .foot { text-align: center; }
-      .weeks, .foot nav, .faq-ask { justify-content: center; }
+      .packs li, .foot { text-align: center; }
+      .weeks, .foot nav { justify-content: center; }
       /* Headings on a phone: a section title always leads, stays on one line where it can, and cards come clearly after it. */
       h2 { font-size: clamp(1.4375rem, 7.2vw, 2.25rem); }
       .step h3, .road h3, .start h3, .group { font-size: 1.25rem; }
@@ -515,12 +518,12 @@
       .guess button:not([class]):hover { background: var(--navy); color: #fff; }
       .ask:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
       .base .ask:hover { border-color: #fff; background: #fff; color: var(--navy); }
-      .faq-ask:hover { background: var(--lime-mid); }
+      .faq-ask:hover { background: var(--lime-mid); } .faq-ask:hover .btn { background: var(--navy); color: #fff; }
       .foot a:hover { color: var(--lime); }
       .bar.on .btn:hover { background: #b2f55b; }
-      .logo svg, .btn .i, .faq-ask .i, .you .i, .start .i, .sheet, .sheet::before, .try::before, .me figure::before, summary::after { transition: transform 0.5s var(--ease), background-size 0.3s, background-color 0.3s; }
+      .logo svg, .btn .i, .you .i, .start .i, .sheet, .sheet::before, .try::before, .me figure::before, summary::after { transition: transform 0.5s var(--ease), background-size 0.3s, background-color 0.3s; }
       .logo:hover svg { transform: scale(1.06); }
-      .btn:hover .i, .faq-ask:hover .i { transform: rotate(-10deg) scale(1.12); }
+      .btn:hover .i, .faq-ask:hover .i { transform: rotate(-10deg) scale(1.12); } .faq-ask:hover .go { transform: translateX(-0.375rem); }
       .you li:hover .i, .start li:hover .i { transform: rotate(-8deg) scale(1.08); }
       .s1:hover .sheet { transform: rotate(0); }
       .s1:hover .sheet::before { transform: rotate(4deg); }
@@ -532,7 +535,7 @@
     /* A finger gets its answer at once, and nothing stays coloured after it leaves. */
     a, button, summary { -webkit-tap-highlight-color: transparent; }
     .ask, .faq-ask, .pick button, .guess button { transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--ease); }
-    .ask:active, .faq-ask:active, .pick button:active, .guess button:active, summary:active::after { transform: scale(0.95); }
+    .ask:active, .faq-ask:active .btn, .pick button:active, .guess button:active, summary:active::after { transform: scale(0.95); }
     .yet { opacity: 0; }
     .bubble { transform-box: fill-box; transform-origin: 50% 100%; }
     .arm { transform-box: view-box; transform-origin: 203px 214px; }
@@ -705,7 +708,7 @@
       </div>
     </div></section>
 
-    <section id="stages" class="white"><div class="in">
+    <section id="stages" class="white read"><div class="in">
       <h2>هتقدر <mark>تقول إيه</mark> بعد الكورس؟</h2>
       <p class="sub">الكورس 7 مراحل، وكل مرحلة ليها هدف. قدام كل هدف مثال لجملة هتقولها بنفسك.</p>
       <ol class="road">
@@ -756,7 +759,7 @@
       </div>
     </div></section>
 
-    <section id="reviews" class="white"><div class="in">
+    <section id="reviews" class="white read"><div class="in">
       <h2><mark>طلابي</mark> بيقولوا إيه؟</h2>
       <!-- To add a student, copy one card. The faces are drawn by design/avatars.py. -->
       <h3 class="group">طلاب الإنجليزي في كورس ECC</h3>
@@ -804,7 +807,7 @@
     <section id="faq"><div class="in faq-in">
       <div class="faq-head">
         <h2>أسئلة <mark>بتتسأل كتير</mark></h2>
-        <a class="faq-ask" data-chat="?"><svg class="i" aria-hidden="true"><use href="#help"/></svg><span><b>مش لاقي سؤالك؟</b><span>اسألني على واتساب</span></span></a>
+        <a class="faq-ask" data-chat="?"><b>مش لاقي سؤالك؟</b><span class="btn"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>اسألني على واتساب<svg class="i go" aria-hidden="true"><use href="#next"/></svg></span></a>
       </div>
       <div class="faq">
         <details name="faq" open><summary>هحس بفرق إمتى؟</summary><p>الطلاقة مش بتيجي في يوم وليلة. بس غالبًا هتحس بفرق حقيقي في ثقتك وكلامك من أول 3 لـ 6 شهور التزام فعلي.</p></details>
